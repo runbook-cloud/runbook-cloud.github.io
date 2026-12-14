@@ -439,7 +439,7 @@
           <button class="copy-btn" id="copyBtn" type="button">Copy</button>
           <pre id="installCode"><span class="prompt">$ </span>brew install runbook-cloud/tap/sev
 <span class="prompt">$ </span>sev init &amp;&amp; sev doctor
-<span class="prompt">$ </span>sev next</pre>
+<span class="prompt">$ </span>sev next cka</pre>
         </div>
       </div>
 
@@ -543,12 +543,12 @@
     (function () {
       var snippets = {
         brew: {
-          html: '<span class="prompt">$ </span>brew install runbook-cloud/tap/sev\n<span class="prompt">$ </span>sev init &amp;&amp; sev doctor\n<span class="prompt">$ </span>sev next',
-          raw: 'brew install runbook-cloud/tap/sev\nsev init && sev doctor\nsev next'
+          html: '<span class="prompt">$ </span>brew install runbook-cloud/tap/sev\n<span class="prompt">$ </span>sev init &amp;&amp; sev doctor\n<span class="prompt">$ </span>sev next cka',
+          raw: 'brew install runbook-cloud/tap/sev\nsev init && sev doctor\nsev next cka'
         },
         go: {
-          html: '<span class="prompt">$ </span>go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0\n<span class="prompt">$ </span>sev init &amp;&amp; sev doctor\n<span class="prompt">$ </span>sev next',
-          raw: 'go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0\nsev init && sev doctor\nsev next'
+          html: '<span class="prompt">$ </span>go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0\n<span class="prompt">$ </span>sev init &amp;&amp; sev doctor\n<span class="prompt">$ </span>sev next cka',
+          raw: 'go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0\nsev init && sev doctor\nsev next cka'
         },
         oci: {
           html: '<span class="prompt">$ </span>docker pull ghcr.io/runbook-cloud/sevzero:1.1.0\n<span class="prompt">$ </span>docker run --rm ghcr.io/runbook-cloud/sevzero:1.1.0 version',

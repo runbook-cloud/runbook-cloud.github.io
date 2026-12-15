@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubernetes &amp; Linux Chaos Engineering Labs — Runbook Cloud (sevzero)</title>
+  <meta name="description" content="Practice real Chaos Engineering on Linux and Kubernetes locally with Chaos Mesh, chaoskube, toxiproxy, stress-ng, libfaketime, and libfiu inside sevzero sandboxes.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://runbooks.cloud/chaos-engineering/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:site_name" content="Runbook Cloud">
+  <meta property="og:title" content="Kubernetes &amp; Linux Chaos Engineering Labs — Runbook Cloud">
+  <meta property="og:description" content="Hands-on fault injection drills using Chaos Mesh, chaoskube, stress-ng, toxiproxy, libfaketime, and libfiu — graded by live runtime behavior.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://runbooks.cloud/chaos-engineering/">
+  <meta property="og:image" content="https://runbooks.cloud/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kubernetes &amp; Linux Chaos Engineering Labs — sevzero">
+  <meta name="twitter:description" content="Real fault injection on local Kubernetes and Linux sandboxes with Chaos Mesh, toxiproxy, stress-ng, and chaoskube.">
+  <meta name="twitter:image" content="https://runbooks.cloud/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Runbook Cloud", "item": "https://runbooks.cloud/" },
+          { "@type": "ListItem", "position": 2, "name": "Chaos Engineering Labs", "item": "https://runbooks.cloud/chaos-engineering/" }
+        ]
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Linux & Kubernetes Chaos Engineering Labs (sevzero)",
+        "description": "Hands-on local chaos engineering scenarios injecting real DNS, HTTP, network, CPU, memory, clock-skew, and pod-kill faults using Chaos Mesh, chaoskube, toxiproxy, stress-ng, libfaketime, and libfiu.",
+        "url": "https://runbooks.cloud/chaos-engineering/",
+        "isAccessibleForFree": true,
+        "teaches": ["Chaos Engineering", "Chaos Mesh", "Kubernetes Troubleshooting", "SRE", "Fault Injection", "toxiproxy", "stress-ng"]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">&gt;_</span>
+        <span>Runbook Cloud</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/kubestronaut/">Kubestronaut</a>
+        <a href="/chaos-engineering/" aria-current="page">Chaos Engineering</a>
+        <a href="/lfcs/">LFCS</a>
+        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-hero">
+      <div class="breadcrumb"><a href="/">runbooks.cloud</a> / chaos-engineering</div>
+      <h1>Real Chaos Engineering faults on local Linux &amp; Kubernetes.</h1>
+      <p>
+        Instead of contrived YAML typos, <strong>sevzero</strong> runs production fault-injection tools inside isolated local sandboxes so you build real incident-response muscle for SRE interviews and on-call rotations.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/chaos-engineering.md" target="_blank" rel="noopener">Chaos Architecture Guide</a>
+        <a class="btn btn-secondary" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Explore on GitHub</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>Production chaos tools built into sevzero</h2>
+      <p class="section-lead">Every chaos scenario injects live, observable failure modes and grades your remediation by runtime behavior.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-kicker">Kubernetes</div>
+          <h3>Chaos Mesh</h3>
+          <p>Injects live <code>DNSChaos</code>, <code>HTTPChaos</code>, <code>PodChaos</code>, and <code>NetworkChaos</code> faults inside local <code>kind</code> clusters using pinned, reproducible manifests.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Kubernetes</div>
+          <h3>chaoskube</h3>
+          <p>Continuously terminates target pods on a schedule to test PDBs, replica resilience, graceful shutdown, and rolling availability.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Network</div>
+          <h3>toxiproxy</h3>
+          <p>Simulates real TCP latency, jitter, bandwidth throttling, resets, and upstream blackholes between services.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Compute</div>
+          <h3>stress-ng</h3>
+          <p>Drives authentic CPU contention, memory pressure, and OOM conditions inside cgroup-constrained containers.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Time</div>
+          <h3>libfaketime</h3>
+          <p>Triggers clock skew, TLS certificate validity failures, and token expiration incidents without changing your host clock.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Syscalls</div>
+          <h3>libfiu</h3>
+          <p>Injects POSIX I/O and filesystem faults directly at the syscall layer to practice low-level Linux debugging.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Run a Chaos Engineering drill locally</h2>
+      <pre class="code-block"><span class="prompt">$ </span>sev list --topic dns
+<span class="prompt">$ </span>sev start k8s/dns/chaos-dns-error
+<span class="prompt">$ </span>sev start k8s/networking/chaos-http-abort
+<span class="prompt">$ </span>sev mock interview    # timed mixed Linux + Kubernetes SRE incident drill</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0 License</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/kubestronaut/">Kubestronaut</a>
+        <a href="/lfcs/">LFCS</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">sevzero</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

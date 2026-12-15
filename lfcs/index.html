@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Foundation LFCS Practice Labs (Docker &amp; Lima VM) — Runbook Cloud</title>
+  <meta name="description" content="42 free local Linux troubleshooting and LFCS practice labs covering systemd, LVM, NFSv4, journald, nftables, AppArmor, permissions, DNS, and processes with sevzero.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://runbooks.cloud/lfcs/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:site_name" content="Runbook Cloud">
+  <meta property="og:title" content="Linux Foundation LFCS Practice Labs — Runbook Cloud (sevzero)">
+  <meta property="og:description" content="42 hands-on local Linux scenarios across hardened Docker sandboxes and host-level Lima Linux VMs (systemd, LVM, NFS, nftables, journald, AppArmor).">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://runbooks.cloud/lfcs/">
+  <meta property="og:image" content="https://runbooks.cloud/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Linux Foundation LFCS Practice Labs — sevzero">
+  <meta name="twitter:description" content="Practice real Linux sysadmin troubleshooting locally in Docker and Lima VMs with behavior-based grading.">
+  <meta name="twitter:image" content="https://runbooks.cloud/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Runbook Cloud", "item": "https://runbooks.cloud/" },
+          { "@type": "ListItem", "position": 2, "name": "LFCS Linux Labs", "item": "https://runbooks.cloud/lfcs/" }
+        ]
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Linux Foundation LFCS Local Practice Labs (sevzero)",
+        "description": "42 free hands-on Linux troubleshooting scenarios across Docker and Lima Linux VMs covering systemd, LVM, NFSv4, journald, nftables, AppArmor, sshd, cron, and permissions.",
+        "url": "https://runbooks.cloud/lfcs/",
+        "isAccessibleForFree": true,
+        "teaches": ["Linux", "LFCS", "systemd", "LVM", "nftables", "AppArmor", "Linux Troubleshooting"]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">&gt;_</span>
+        <span>Runbook Cloud</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/kubestronaut/">Kubestronaut</a>
+        <a href="/chaos-engineering/">Chaos Engineering</a>
+        <a href="/lfcs/" aria-current="page">LFCS</a>
+        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-hero">
+      <div class="breadcrumb"><a href="/">runbooks.cloud</a> / lfcs</div>
+      <h1>42 hands-on Linux &amp; LFCS troubleshooting labs.</h1>
+      <p>
+        Practice day-to-day Linux administration and <strong>Linux Foundation Certified System Administrator (LFCS)</strong> domains locally — fast hardened Docker containers for everyday OS tasks and full Lima Linux VMs for kernel, <code>systemd</code>, and storage topics.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md" target="_blank" rel="noopener">Browse All 42 Linux Scenarios</a>
+        <a class="btn btn-secondary" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Install sevzero</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>Two runtimes for real Linux depth</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-kicker">Hardened Docker &middot; 30 Scenarios</div>
+          <h3>Fast container sandboxes</h3>
+          <p>Start in seconds with non-root isolation, dropped capabilities, and no outbound network. Covers permissions, symlinks, filesystems, DNS, ports, processes, logs, config parsing, and shell diagnostics.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Lima Linux VM &middot; 12 Scenarios</div>
+          <h3>Host-level kernel &amp; init</h3>
+          <p>Real Linux VMs for topics containers cannot fake: <code>systemd</code> units and timers, LVM volumes, swap, NFSv4 exports and <code>/etc/fstab</code>, persistent <code>journald</code>, <code>sysctl</code>, <code>nftables</code>, <code>sshd</code>, AppArmor, <code>cron</code>/<code>at</code>, and local users/sudoers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Start practicing LFCS locally</h2>
+      <pre class="code-block"><span class="prompt">$ </span>sev exam lfcs
+<span class="prompt">$ </span>sev next lfcs
+<span class="prompt">$ </span>sev mock lfcs</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0 License</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/kubestronaut/">Kubestronaut</a>
+        <a href="/chaos-engineering/">Chaos Engineering</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">sevzero</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -19,6 +19,9 @@
 - OCI Container: `docker pull ghcr.io/runbook-cloud/sevzero:1.1.0`
 
 ## Documentation & Links
+- [Kubestronaut Practice Labs (KCNA, KCSA, CKA, CKAD, CKS, CKNE)](https://runbooks.cloud/kubestronaut/)
+- [Kubernetes & Linux Chaos Engineering Labs](https://runbooks.cloud/chaos-engineering/)
+- [Linux Foundation LFCS Practice Labs](https://runbooks.cloud/lfcs/)
 - [Full technical reference for LLMs](https://runbooks.cloud/llms-full.txt)
 - [README & Quick Start](https://github.com/runbook-cloud/sevzero/blob/main/README.md)
 - [Scenario Catalog (168 scenarios)](https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md)

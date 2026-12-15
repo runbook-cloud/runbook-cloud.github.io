@@ -312,6 +312,8 @@
       </div>
     </section>
 
+    <canvas class="dither-band" data-dir="down" aria-hidden="true"></canvas>
+
     <section id="faq" class="band-dark section-pad">
       <div class="container">
         <div class="eyebrow"><span class="dot"></span><span>Before You Install</span></div>
@@ -350,6 +352,8 @@
         </div>
       </div>
     </section>
+
+    <canvas class="dither-band" data-dir="up" aria-hidden="true"></canvas>
   </main>
 
   <footer>
@@ -522,17 +526,21 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
 
-      // Full-bleed Retina Bayer dither-dissolve canvas with organic shimmer + hover sparks
-      var bayer4 = [
-        [0, 8, 2, 10],
-        [12, 4, 14, 6],
-        [3, 11, 1, 9],
-        [15, 7, 13, 5]
+      // Seamless Retina 8x8 Bayer dither-dissolve canvas (0% top -> 100% bottom via smoothstep)
+      var bayer8 = [
+        [ 0, 32,  8, 40,  2, 34, 10, 42],
+        [48, 16, 56, 24, 50, 18, 58, 26],
+        [12, 44,  4, 36, 14, 46,  6, 38],
+        [60, 28, 52, 20, 62, 30, 54, 22],
+        [ 3, 35, 11, 43,  1, 33,  9, 41],
+        [51, 19, 59, 27, 49, 17, 57, 25],
+        [15, 47,  7, 39, 13, 45,  5, 37],
+        [63, 31, 55, 23, 61, 29, 53, 21]
       ];
       var PAPER = '#f4f2ec';
       var DARK = '#1b1b1a';
       var ORANGE = '#ff5500';
-      var CELL = 6;
+      var CELL = 4;
 
       document.querySelectorAll('.dither-band').forEach(function (canvas) {
         var ctx = canvas.getContext('2d');
@@ -560,32 +568,33 @@
 
           var fg = dir === 'down' ? DARK : PAPER;
           for (var r = 0; r < rows; r++) {
-            var baseP = (r + 0.5) / rows;
+            // Map rows strictly 0.0 -> 1.0 with cubic smoothstep and zero-wave edge clamping
+            var u = rows > 1 ? r / (rows - 1) : 0.5;
+            var smooth = u * u * (3 - 2 * u);
+            var env = Math.sin(u * Math.PI); // 0 at exact top & bottom edges -> seamless blend
             for (var c = 0; c < cols; c++) {
-              var wave =
-                Math.sin(c * 0.14 + t * 0.0014) * 0.12 +
-                Math.cos(c * 0.06 - t * 0.0009 + r * 0.35) * 0.09 +
-                Math.sin((c + r) * 0.23 - t * 0.0018) * 0.05;
-              var threshold = (bayer4[r & 3][c & 3] + 0.5) / 16;
-              var p = baseP + wave;
+              var wave = env * (
+                Math.sin(c * 0.09 + t * 0.0011) * 0.14 +
+                Math.cos(c * 0.045 - t * 0.0007 + r * 0.18) * 0.10
+              );
+              var p = smooth + wave;
+              var threshold = (bayer8[r & 7][c & 7] + 0.5) / 64;
 
-              var cx = c * CELL + CELL * 0.5;
-              var cy = r * CELL + CELL * 0.5;
               var spark = false;
-              if (mouse.active) {
-                var dx = cx - mouse.x;
-                var dy = cy - mouse.y;
+              if (mouse.active && env > 0.12) {
+                var dx = (c * CELL + CELL * 0.5) - mouse.x;
+                var dy = (r * CELL + CELL * 0.5) - mouse.y;
                 var dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 64) {
-                  var boost = (1 - dist / 64);
-                  p += boost * 0.32;
-                  if (dist < 42 && ((c * 7 + r * 13 + Math.floor(t / 90)) % 9 === 0)) {
+                if (dist < 72) {
+                  var boost = (1 - dist / 72) * env;
+                  p += boost * 0.28;
+                  if (dist < 44 && ((c * 11 + r * 17 + Math.floor(t / 110)) % 13 === 0)) {
                     spark = true;
                   }
                 }
               }
 
-              if (p > threshold) {
+              if (u >= 0.96 || (u > 0.04 && p > threshold)) {
                 ctx.fillStyle = spark ? ORANGE : fg;
                 ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
               }

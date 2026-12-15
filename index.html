@@ -190,7 +190,7 @@
       </div>
     </section>
 
-    <div class="ascii-dissolve light-to-dark" data-dissolve="down" aria-hidden="true"></div>
+    <canvas class="dither-band" data-dir="down" aria-hidden="true"></canvas>
 
     <section id="pillars" class="band-dark section-pad">
       <div class="container">
@@ -227,7 +227,7 @@
       </div>
     </section>
 
-    <div class="ascii-dissolve dark-to-light" data-dissolve="up" aria-hidden="true"></div>
+    <canvas class="dither-band" data-dir="up" aria-hidden="true"></canvas>
 
     <section id="receipt" class="band-light section-pad">
       <div class="container">
@@ -522,35 +522,102 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
 
-      // Animated ASCII dissolve bands
-      var glyphs = [' ', '·', '░', '▒', '▓'];
-      var bands = document.querySelectorAll('.ascii-dissolve');
-      function renderDissolve(phase) {
-        bands.forEach(function (band) {
-          var dir = band.getAttribute('data-dissolve');
-          var rows = [];
-          var cols = Math.min(72, Math.max(24, Math.floor(window.innerWidth / 16)));
-          for (var r = 0; r < 3; r++) {
-            var line = '';
-            var base = dir === 'down' ? r : (2 - r);
+      // Full-bleed Retina Bayer dither-dissolve canvas with organic shimmer + hover sparks
+      var bayer4 = [
+        [0, 8, 2, 10],
+        [12, 4, 14, 6],
+        [3, 11, 1, 9],
+        [15, 7, 13, 5]
+      ];
+      var PAPER = '#f4f2ec';
+      var DARK = '#1b1b1a';
+      var ORANGE = '#ff5500';
+      var CELL = 6;
+
+      document.querySelectorAll('.dither-band').forEach(function (canvas) {
+        var ctx = canvas.getContext('2d');
+        var dir = canvas.getAttribute('data-dir');
+        var mouse = { x: -999, y: -999, active: false };
+        var visible = false;
+        var raf = null;
+        var w = 0, h = 0, cols = 0, rows = 0;
+
+        function resize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = canvas.clientWidth;
+          h = canvas.clientHeight;
+          canvas.width = Math.max(1, Math.floor(w * dpr));
+          canvas.height = Math.max(1, Math.floor(h * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cols = Math.ceil(w / CELL);
+          rows = Math.ceil(h / CELL);
+          draw(0);
+        }
+
+        function draw(t) {
+          ctx.fillStyle = dir === 'down' ? PAPER : DARK;
+          ctx.fillRect(0, 0, w, h);
+
+          var fg = dir === 'down' ? DARK : PAPER;
+          for (var r = 0; r < rows; r++) {
+            var baseP = (r + 0.5) / rows;
             for (var c = 0; c < cols; c++) {
-              var wave = Math.sin(c * 0.35 + phase + r * 0.9);
-              var idx = Math.max(0, Math.min(4, Math.round(base + 1 + wave * 0.9)));
-              line += glyphs[idx];
+              var wave =
+                Math.sin(c * 0.14 + t * 0.0014) * 0.12 +
+                Math.cos(c * 0.06 - t * 0.0009 + r * 0.35) * 0.09 +
+                Math.sin((c + r) * 0.23 - t * 0.0018) * 0.05;
+              var threshold = (bayer4[r & 3][c & 3] + 0.5) / 16;
+              var p = baseP + wave;
+
+              var cx = c * CELL + CELL * 0.5;
+              var cy = r * CELL + CELL * 0.5;
+              var spark = false;
+              if (mouse.active) {
+                var dx = cx - mouse.x;
+                var dy = cy - mouse.y;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 64) {
+                  var boost = (1 - dist / 64);
+                  p += boost * 0.32;
+                  if (dist < 42 && ((c * 7 + r * 13 + Math.floor(t / 90)) % 9 === 0)) {
+                    spark = true;
+                  }
+                }
+              }
+
+              if (p > threshold) {
+                ctx.fillStyle = spark ? ORANGE : fg;
+                ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
+              }
             }
-            rows.push(line);
           }
-          band.textContent = rows.join('\n');
+        }
+
+        function loop(t) {
+          if (!visible) { raf = null; return; }
+          draw(t);
+          raf = requestAnimationFrame(loop);
+        }
+
+        canvas.addEventListener('mousemove', function (e) {
+          var rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active = true;
         });
-      }
-      renderDissolve(0);
-      if (!reduced) {
-        var phase = 0;
-        setInterval(function () {
-          phase += 0.22;
-          renderDissolve(phase);
-        }, 160);
-      }
+        canvas.addEventListener('mouseleave', function () { mouse.active = false; });
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        if (!reduced && 'IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            if (visible && !raf) raf = requestAnimationFrame(loop);
+          }, { threshold: 0.01 });
+          obs.observe(canvas);
+        }
+      });
 
       // Mono glyph scramble on split-ticket CTA hover
       var ticket = document.getElementById('ticketCta');

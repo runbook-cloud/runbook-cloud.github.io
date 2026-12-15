@@ -89,6 +89,17 @@ header {
   border-bottom: 1px solid var(--line-light);
 }
 
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: var(--orange);
+  transition: width 0.06s linear;
+  pointer-events: none;
+}
+
 .nav {
   max-width: 980px;
   margin: 0 auto;
@@ -329,11 +340,39 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 14px;
   border-bottom: 1px solid var(--line-dark);
   font-family: var(--mono);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   color: var(--dark-muted);
+}
+
+.term-demos {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.demo-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--dark-dim);
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.demo-btn:hover { color: var(--dark-text); }
+.demo-btn.active {
+  color: var(--dark-text);
+  background: var(--dark-2);
+  border-color: var(--line-dark-strong);
 }
 
 .term-title { display: flex; align-items: center; gap: 8px; }
@@ -509,26 +548,25 @@ a.num-row:hover .row-link { color: var(--dark-text); transform: translateX(3px);
   margin-top: 6px;
 }
 
-/* Subtle ASCII hairline transition seam */
-.ascii-seam {
+/* Animated ASCII dissolve transition band */
+.ascii-dissolve {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.35em;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  letter-spacing: 0.22em;
   text-align: center;
-  padding: 8px 0;
+  padding: 12px 0;
   overflow: hidden;
-  white-space: nowrap;
+  white-space: pre;
   user-select: none;
 }
-.ascii-seam.light-to-dark {
-  background: var(--paper);
-  color: var(--line-light-strong);
-  border-bottom: 1px solid var(--line-light);
+.ascii-dissolve.light-to-dark {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--dark) 100%);
+  color: var(--ink-3);
 }
-.ascii-seam.dark-to-light {
-  background: var(--dark);
-  color: var(--line-dark-strong);
-  border-bottom: 1px solid var(--line-dark);
+.ascii-dissolve.dark-to-light {
+  background: linear-gradient(180deg, var(--dark) 0%, var(--paper) 100%);
+  color: var(--dark-dim);
 }
 
 /* Minimalist right-edge scroll minimap (desktop only) */

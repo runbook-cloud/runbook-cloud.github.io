@@ -118,6 +118,7 @@
         <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
   </header>
 
   <nav class="minimap" aria-label="Section minimap">
@@ -140,9 +141,9 @@
         </p>
 
         <div class="cta-row">
-          <a class="ticket-btn" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">
-            <span class="ticket-left"><span class="ticket-dot"></span>GitHub</span>
-            <span class="ticket-right">sevzero v1.1.0</span>
+          <a class="ticket-btn" id="ticketCta" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">
+            <span class="ticket-left"><span class="ticket-dot"></span><span data-scramble="GITHUB">GitHub</span></span>
+            <span class="ticket-right" data-scramble="SEVZERO V1.1.0">sevzero v1.1.0</span>
           </a>
           <a class="ghost-btn" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md" target="_blank" rel="noopener">168 Scenarios &rarr;</a>
         </div>
@@ -159,7 +160,11 @@
 
         <div class="term" aria-label="sevzero terminal session demo">
           <div class="term-head">
-            <div class="term-title"><span class="dot"></span><span>sevzero &middot; k8s/workloads/guided-pod-debug</span></div>
+            <div class="term-demos" role="tablist">
+              <button class="demo-btn active" data-demo="k8s" type="button">K8s Pod</button>
+              <button class="demo-btn" data-demo="chaos" type="button">Chaos Mesh</button>
+              <button class="demo-btn" data-demo="lfcs" type="button">LFCS VM</button>
+            </div>
             <button class="term-replay" id="replayBtn" type="button">Replay</button>
           </div>
           <div class="term-body" id="termOut"></div>
@@ -185,7 +190,7 @@
       </div>
     </section>
 
-    <div class="ascii-seam light-to-dark" aria-hidden="true">· · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · ·</div>
+    <div class="ascii-dissolve light-to-dark" data-dissolve="down" aria-hidden="true"></div>
 
     <section id="pillars" class="band-dark section-pad">
       <div class="container">
@@ -222,7 +227,7 @@
       </div>
     </section>
 
-    <div class="ascii-seam dark-to-light" aria-hidden="true">· · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · ·</div>
+    <div class="ascii-dissolve dark-to-light" data-dissolve="up" aria-hidden="true"></div>
 
     <section id="receipt" class="band-light section-pad">
       <div class="container">
@@ -360,7 +365,6 @@
             <li><a href="/kubestronaut/">Kubestronaut (6 exams)</a></li>
             <li><a href="/chaos-engineering/">Chaos Engineering</a></li>
             <li><a href="/lfcs/">LFCS Linux Labs</a></li>
-            <li><a href="/llms.txt">llms.txt</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -408,17 +412,40 @@
         });
       });
 
-      var lines = [
-        { type: 'cmd', text: 'sev start k8s/workloads/guided-pod-debug' },
-        { type: 'out', cls: 't-dim', text: 'Starting kind sandbox... ready (15m limit)' },
-        { type: 'cmd', text: 'sev check' },
-        { type: 'out', cls: 't-fail', text: 'FAIL  phoenix-worker CrashLoopBackOff (WORKER_PORT=not-a-port)' },
-        { type: 'cmd', text: 'kubectl -n ledger set env deploy/phoenix-worker WORKER_PORT=8080' },
-        { type: 'out', cls: 't-dim', text: 'deployment.apps/phoenix-worker env updated' },
-        { type: 'cmd', text: 'sev check' },
-        { type: 'out', cls: 't-pass', text: 'PASS  3/3 steps verified  phoenix-worker 1/1 Ready serving live traffic' }
-      ];
+      var demos = {
+        k8s: [
+          { type: 'cmd', text: 'sev start k8s/workloads/guided-pod-debug' },
+          { type: 'out', cls: 't-dim', text: 'Starting kind sandbox... ready (15m limit)' },
+          { type: 'cmd', text: 'sev check' },
+          { type: 'out', cls: 't-fail', text: 'FAIL  phoenix-worker CrashLoopBackOff (WORKER_PORT=not-a-port)' },
+          { type: 'cmd', text: 'kubectl -n ledger set env deploy/phoenix-worker WORKER_PORT=8080' },
+          { type: 'out', cls: 't-dim', text: 'deployment.apps/phoenix-worker env updated' },
+          { type: 'cmd', text: 'sev check' },
+          { type: 'out', cls: 't-pass', text: 'PASS  3/3 steps verified  phoenix-worker 1/1 Ready serving traffic' }
+        ],
+        chaos: [
+          { type: 'cmd', text: 'sev start k8s/dns/chaos-dns-error' },
+          { type: 'out', cls: 't-dim', text: 'Starting kind + Chaos Mesh DNSChaos... ready (20m limit)' },
+          { type: 'cmd', text: 'sev check' },
+          { type: 'out', cls: 't-fail', text: 'FAIL  payments-api cannot resolve ledger.svc.cluster.local (SERVFAIL)' },
+          { type: 'cmd', text: 'kubectl -n chaos-testing delete dnschaos block-ledger-dns' },
+          { type: 'out', cls: 't-dim', text: 'dnschaos.chaos-mesh.org "block-ledger-dns" deleted' },
+          { type: 'cmd', text: 'sev check' },
+          { type: 'out', cls: 't-pass', text: 'PASS  DNS resolution restored and payments-api returning HTTP 200' }
+        ],
+        lfcs: [
+          { type: 'cmd', text: 'sev start linux/storage/configure-nfs-mount' },
+          { type: 'out', cls: 't-dim', text: 'Starting Lima Linux VM sandbox... ready (25m limit)' },
+          { type: 'cmd', text: 'sev check' },
+          { type: 'out', cls: 't-fail', text: 'FAIL  /mnt/backups not mounted via NFSv4 or missing from /etc/fstab' },
+          { type: 'cmd', text: 'sudo exportfs -ra && sudo mount -a' },
+          { type: 'out', cls: 't-dim', text: 'NFSv4 export active on /mnt/backups (persisted in /etc/fstab)' },
+          { type: 'cmd', text: 'sev check' },
+          { type: 'out', cls: 't-pass', text: 'PASS  NFSv4 mount live, writable, and survives remount verification' }
+        ]
+      };
 
+      var activeDemo = 'k8s';
       var termOut = document.getElementById('termOut');
       var replayBtn = document.getElementById('replayBtn');
       var timer = null;
@@ -429,6 +456,7 @@
       }
 
       function renderStatic() {
+        var lines = demos[activeDemo];
         termOut.innerHTML = lines.map(function (l) {
           if (l.type === 'cmd') return '<span class="t-prompt">$ </span><span class="t-cmd">' + esc(l.text) + '</span>';
           return '<span class="' + l.cls + '">' + esc(l.text) + '</span>';
@@ -438,6 +466,7 @@
       function runDemo() {
         if (timer) clearTimeout(timer);
         if (reduced) { renderStatic(); return; }
+        var lines = demos[activeDemo];
         termOut.innerHTML = '';
         var idx = 0;
         var built = [];
@@ -451,7 +480,7 @@
           if (item.type === 'out') {
             built.push('<span class="' + item.cls + '">' + esc(item.text) + '</span>');
             termOut.innerHTML = built.join('\n');
-            timer = setTimeout(nextLine, 520);
+            timer = setTimeout(nextLine, 460);
             return;
           }
           var ch = 0;
@@ -460,10 +489,10 @@
             var partial = '<span class="t-prompt">$ </span><span class="t-cmd">' + esc(item.text.slice(0, ch)) + '</span><span class="t-cursor"></span>';
             termOut.innerHTML = (built.length ? built.join('\n') + '\n' : '') + partial;
             if (ch < item.text.length) {
-              timer = setTimeout(typeChar, 22);
+              timer = setTimeout(typeChar, 18);
             } else {
               built.push('<span class="t-prompt">$ </span><span class="t-cmd">' + esc(item.text) + '</span>');
-              timer = setTimeout(nextLine, 340);
+              timer = setTimeout(nextLine, 280);
             }
           }
           typeChar();
@@ -471,8 +500,80 @@
         nextLine();
       }
 
+      document.querySelectorAll('.demo-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeDemo = btn.getAttribute('data-demo');
+          document.querySelectorAll('.demo-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          runDemo();
+        });
+      });
+
       replayBtn.addEventListener('click', runDemo);
       runDemo();
+
+      // Reading progress hairline
+      var prog = document.getElementById('scrollProgress');
+      function updateProgress() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        prog.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Animated ASCII dissolve bands
+      var glyphs = [' ', '·', '░', '▒', '▓'];
+      var bands = document.querySelectorAll('.ascii-dissolve');
+      function renderDissolve(phase) {
+        bands.forEach(function (band) {
+          var dir = band.getAttribute('data-dissolve');
+          var rows = [];
+          var cols = Math.min(72, Math.max(24, Math.floor(window.innerWidth / 16)));
+          for (var r = 0; r < 3; r++) {
+            var line = '';
+            var base = dir === 'down' ? r : (2 - r);
+            for (var c = 0; c < cols; c++) {
+              var wave = Math.sin(c * 0.35 + phase + r * 0.9);
+              var idx = Math.max(0, Math.min(4, Math.round(base + 1 + wave * 0.9)));
+              line += glyphs[idx];
+            }
+            rows.push(line);
+          }
+          band.textContent = rows.join('\n');
+        });
+      }
+      renderDissolve(0);
+      if (!reduced) {
+        var phase = 0;
+        setInterval(function () {
+          phase += 0.22;
+          renderDissolve(phase);
+        }, 160);
+      }
+
+      // Mono glyph scramble on split-ticket CTA hover
+      var ticket = document.getElementById('ticketCta');
+      if (ticket && !reduced) {
+        var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./_-';
+        ticket.addEventListener('mouseenter', function () {
+          ticket.querySelectorAll('[data-scramble]').forEach(function (el) {
+            var target = el.getAttribute('data-scramble');
+            var frame = 0;
+            var iv = setInterval(function () {
+              frame++;
+              el.textContent = target.split('').map(function (ch, i) {
+                if (ch === ' ' || i < frame / 2) return ch;
+                return chars[Math.floor(Math.random() * chars.length)];
+              }).join('');
+              if (frame >= target.length * 2) {
+                el.textContent = target;
+                clearInterval(iv);
+              }
+            }, 22);
+          });
+        });
+      }
 
       // Scroll reveal with gentle stagger
       var reveals = document.querySelectorAll('.reveal');

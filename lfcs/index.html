@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:site_name" content="Runbook Cloud">
   <meta property="og:title" content="Linux Foundation LFCS Practice Labs - Runbook Cloud (sevzero)">
@@ -51,7 +51,7 @@
   <header>
     <div class="nav">
       <a class="brand" href="/">
-        <span class="brand-mark">&gt;_</span>
+        <span class="brand-dot"></span>
         <span>Runbook Cloud</span>
       </a>
       <nav class="nav-links">
@@ -63,57 +63,69 @@
     </div>
   </header>
 
-  <div class="wrap">
-    <main>
-      <section class="pad band">
-        <div class="kicker"><a href="/">runbooks.cloud</a> / lfcs</div>
+  <main>
+    <section class="band-light section-pad">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><a href="/">runbooks.cloud</a> / lfcs</div>
         <h1>42 hands-on Linux &amp; LFCS troubleshooting labs.</h1>
         <p class="lead">
           Practice day-to-day Linux administration and <strong>Linux Foundation Certified System Administrator (LFCS)</strong> domains locally &mdash; fast hardened Docker containers for everyday OS tasks and full Lima Linux VMs for kernel, <code>systemd</code>, and storage topics.
         </p>
-        <div class="actions" style="margin-bottom:0;">
-          <a class="btn-primary" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md" target="_blank" rel="noopener">Browse 42 Linux scenarios &rarr;</a>
-          <a class="link-subtle" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Install sevzero</a>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a class="ticket-btn" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md" target="_blank" rel="noopener">
+            <span class="ticket-left"><span class="ticket-dot"></span>Catalog</span>
+            <span class="ticket-right">42 Linux Labs</span>
+          </a>
+          <a class="ghost-btn" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Install sevzero &rarr;</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="band">
-        <div class="pad-sm" style="border-bottom: 1px solid var(--hairline);">
-          <h2>Two runtimes for real Linux depth</h2>
-          <p class="sub">Containers for speed, full VMs when the kernel or init system is part of the problem.</p>
-        </div>
+    <section class="band-dark section-pad">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><span>Dual Runtime</span></div>
+        <h2>Two runtimes for real Linux depth.</h2>
+        <p class="sub">Containers for speed, full VMs when the kernel or init system is part of the problem.</p>
+
         <div class="grid-2">
-          <div class="cell">
-            <div class="cell-num">Hardened Docker &middot; 30 Scenarios</div>
+          <div class="spec-card">
+            <div class="spec-kicker">Hardened Docker &middot; 30 Scenarios</div>
             <h3>Fast container sandboxes</h3>
             <p>Start in seconds with non-root isolation, dropped capabilities, and no outbound network. Covers permissions, symlinks, filesystems, DNS, ports, processes, logs, config parsing, and shell diagnostics.</p>
           </div>
-          <div class="cell">
-            <div class="cell-num">Lima Linux VM &middot; 12 Scenarios</div>
+          <div class="spec-card">
+            <div class="spec-kicker">Lima Linux VM &middot; 12 Scenarios</div>
             <h3>Host-level kernel &amp; init</h3>
             <p>Real Linux VMs for topics containers cannot fake: <code>systemd</code> units and timers, LVM volumes, swap, NFSv4 exports and <code>/etc/fstab</code>, persistent <code>journald</code>, <code>sysctl</code>, <code>nftables</code>, <code>sshd</code>, AppArmor, <code>cron</code>/<code>at</code>, and users/sudoers.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="pad band">
-        <h2>Start practicing LFCS locally</h2>
+    <section class="band-light section-pad-sm">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><span>Run Locally</span></div>
+        <h2>Start practicing LFCS.</h2>
         <pre class="code-block"><span class="p">$ </span>sev exam lfcs
 <span class="p">$ </span>sev next lfcs
 <span class="p">$ </span>sev mock lfcs</pre>
-      </section>
-    </main>
-
-    <footer>
-      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0</div>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/kubestronaut/">Kubestronaut</a>
-        <a href="/chaos-engineering/">Chaos</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 Runbook Cloud &middot; Apache-2.0</span>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/kubestronaut/">Kubestronaut</a>
+          <a href="/chaos-engineering/">Chaos</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

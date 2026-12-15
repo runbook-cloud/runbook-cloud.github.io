@@ -11,7 +11,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Context" href="https://runbooks.cloud/llms.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:site_name" content="Runbook Cloud">
   <meta property="og:title" content="Runbook Cloud (sevzero) - Kubernetes, Kubestronaut &amp; Chaos Engineering Labs">
@@ -107,7 +107,7 @@
   <header>
     <div class="nav">
       <a class="brand" href="/">
-        <span class="brand-mark">&gt;_</span>
+        <span class="brand-dot"></span>
         <span>Runbook Cloud</span>
       </a>
       <nav class="nav-links">
@@ -120,17 +120,25 @@
     </div>
   </header>
 
-  <div class="wrap">
-    <main>
-      <section class="pad band">
-        <div class="kicker">
+  <main>
+    <section class="band-light section-pad">
+      <div class="container">
+        <div class="eyebrow">
           <span class="dot"></span>
-          <span>sevzero <a href="https://github.com/runbook-cloud/sevzero/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0</a> &middot; Apache-2.0 &middot; Local-first CLI</span>
+          <span>sevzero v1.1.0 &middot; Apache-2.0 &middot; Local-first CLI</span>
         </div>
-        <h1>Break real clusters. Fix them by behavior.</h1>
+        <h1>Real broken clusters.<br>Graded by behavior.</h1>
         <p class="lead">
-          <strong>sevzero</strong> spins up real broken Docker, Kubernetes (<code>kind</code>), and Lima Linux VM sandboxes on your machine using production Chaos Engineering tools &mdash; built for Kubestronaut exams, LFCS, SRE interviews, and on-call readiness.
+          <strong>sevzero</strong> spins up real broken Docker, Kubernetes (<code>kind</code>), and Lima Linux VM sandboxes on your machine using production Chaos Engineering tools &mdash; built for CNCF Kubestronaut exams, LFCS, SRE interviews, and on-call work.
         </p>
+
+        <div class="cta-row">
+          <a class="ticket-btn" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">
+            <span class="ticket-left"><span class="ticket-dot"></span>GitHub</span>
+            <span class="ticket-right">sevzero v1.1.0</span>
+          </a>
+          <a class="ghost-btn" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md" target="_blank" rel="noopener">168 Scenarios &rarr;</a>
+        </div>
 
         <div class="install-bar">
           <div class="install-tabs" role="tablist">
@@ -142,139 +150,209 @@
           <button class="copy-btn" id="copyBtn" type="button">Copy</button>
         </div>
 
-        <div class="actions">
-          <a class="btn-primary" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-          <a class="link-subtle" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md" target="_blank" rel="noopener">Browse 168 scenarios</a>
-          <a class="link-subtle" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/exam-coverage.md" target="_blank" rel="noopener">Exam matrix</a>
-        </div>
-
         <div class="term" aria-label="sevzero terminal session demo">
           <div class="term-head">
-            <div class="term-title"><span class="live"></span><span>sevzero &mdash; k8s/workloads/guided-pod-debug</span></div>
+            <div class="term-title"><span class="dot"></span><span>sevzero &middot; k8s/workloads/guided-pod-debug</span></div>
             <button class="term-replay" id="replayBtn" type="button">Replay</button>
           </div>
           <div class="term-body" id="termOut"></div>
         </div>
-      </section>
 
-      <section class="band grid-4" aria-label="Key numbers">
-        <div>
-          <div class="metric-val">168</div>
-          <div class="metric-lbl">Hands-on scenarios across 30 topics</div>
-        </div>
-        <div>
-          <div class="metric-val">400</div>
-          <div class="metric-lbl">KCNA &amp; KCSA quiz questions</div>
-        </div>
-        <div>
-          <div class="metric-val">7</div>
-          <div class="metric-lbl">CNCF Kubestronaut + LFCS exams</div>
-        </div>
-        <div>
-          <div class="metric-val">9.0</div>
-          <div class="metric-lbl">OpenSSF Scorecard &middot; Silver badge</div>
-        </div>
-      </section>
-
-      <section class="band">
-        <div class="pad-sm" style="border-bottom: 1px solid var(--hairline);">
-          <h2>Four core pillars</h2>
-          <p class="sub">No multiple-choice simulators or YAML string diffs. Every fault is real and graded by live runtime behavior.</p>
-        </div>
-        <div class="grid-2">
-          <a class="cell" href="/chaos-engineering/">
-            <div class="cell-num">01 / Chaos Engineering</div>
-            <h3>Real fault injection</h3>
-            <p>Troubleshoot live failures injected by <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh, and <code>chaoskube</code> across <code>fix</code>, <code>task</code>, <code>ctf</code>, and <code>guided</code> labs.</p>
-            <span class="cell-arrow">Explore Chaos Labs &rarr;</span>
-          </a>
-          <a class="cell" href="/kubestronaut/">
-            <div class="cell-num">02 / CNCF Kubestronaut</div>
-            <h3>All six Kubernetes exams</h3>
-            <p>Full curriculum mapping, readiness scorecards, quizzes, and timed mocks across <code>KCNA</code>, <code>KCSA</code>, <code>CKA</code>, <code>CKAD</code>, <code>CKS</code>, and <code>CKNE</code>.</p>
-            <span class="cell-arrow">Explore Kubestronaut &rarr;</span>
-          </a>
-          <a class="cell" href="/lfcs/">
-            <div class="cell-num">03 / Linux Foundation LFCS</div>
-            <h3>Docker &amp; Lima Linux VMs</h3>
-            <p>30 hardened Docker scenarios for everyday Linux plus 12 host-level Lima VM scenarios covering <code>systemd</code>, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, and AppArmor.</p>
-            <span class="cell-arrow">Explore LFCS Labs &rarr;</span>
-          </a>
-          <div class="cell">
-            <div class="cell-num">04 / SRE Interviews &amp; On-Call</div>
-            <h3>Timed drills &amp; post-mortems</h3>
-            <p>Run mixed timed drills with <code>sev mock interview</code>, inspect progress with <code>sev history</code>, and review shell transcripts with <code>sev review</code>.</p>
-            <span class="cell-arrow"><code>sev next cka</code></span>
+        <div class="loop-strip">
+          <div>
+            <div class="loop-num">01 / START</div>
+            <div class="loop-title">Launch a real fault</div>
+            <div class="loop-desc">Run <code>sev next cka</code> or <code>sev start</code> to boot an isolated local sandbox with a real failure injected.</div>
+          </div>
+          <div>
+            <div class="loop-num">02 / DEBUG</div>
+            <div class="loop-title">Fix live systems</div>
+            <div class="loop-desc">Investigate logs, pods, processes, networking, or kernel state with your own shell tools.</div>
+          </div>
+          <div>
+            <div class="loop-num">03 / CHECK</div>
+            <div class="loop-title">Graded by behavior</div>
+            <div class="loop-desc"><code>sev check</code> verifies real runtime outcomes backed by permanent anti-shortcut negative tests.</div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="band">
-        <div class="pad-sm">
-          <h2>Mapped certifications</h2>
-          <p class="sub">Two-direction coverage: at least two scenarios per hands-on competency (break-fix and build-from-scratch).</p>
-        </div>
-        <div class="exam-row">
-          <div class="exam-item"><div class="exam-code">KCNA</div><div class="exam-meta">200 questions</div></div>
-          <div class="exam-item"><div class="exam-code">KCSA</div><div class="exam-meta">200 questions</div></div>
-          <div class="exam-item"><div class="exam-code">CKA</div><div class="exam-meta">Admin &amp; kubeadm</div></div>
-          <div class="exam-item"><div class="exam-code">CKAD</div><div class="exam-meta">App workloads</div></div>
-          <div class="exam-item"><div class="exam-code">CKS</div><div class="exam-meta">Security &amp; CIS</div></div>
-          <div class="exam-item"><div class="exam-code">CKNE</div><div class="exam-meta">Cilium &amp; Gateway</div></div>
-          <div class="exam-item"><div class="exam-code">LFCS</div><div class="exam-meta">42 Linux labs</div></div>
-        </div>
-      </section>
+    <section class="band-dark section-pad">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><span>Architecture &amp; Scope</span></div>
+        <h2>Four core pillars.</h2>
+        <p class="sub">No multiple-choice simulators or YAML string diffs. Every scenario runs locally with zero cloud bills and zero session timers.</p>
 
-      <section class="band trust-strip" aria-label="Security and supply chain">
-        <span><strong>Sigstore cosign</strong> keyless signing</span>
-        <span><strong>SLSA</strong> build provenance</span>
-        <span><strong>OpenSSF Scorecard</strong> 9.0 / 10</span>
-        <span><strong>Best Practices</strong> Silver</span>
-        <span><strong>Non-root</strong> isolated sandboxes</span>
-      </section>
-
-      <section id="faq" class="band">
-        <div class="pad-sm" style="border-bottom: 1px solid var(--hairline);">
-          <h2>FAQ</h2>
-          <p class="sub">Common questions about running <code>sevzero</code> locally for Kubernetes, Kubestronaut, Chaos Engineering, and LFCS.</p>
+        <div class="num-list">
+          <a class="num-row" href="/chaos-engineering/">
+            <span class="row-idx">001</span>
+            <span class="row-title">Chaos Engineering</span>
+            <span class="row-desc">Real fault injection via <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh, and <code>chaoskube</code> across <code>fix</code>, <code>task</code>, <code>ctf</code>, and <code>guided</code> drills.</span>
+            <span class="row-link">Chaos Labs &rarr;</span>
+          </a>
+          <a class="num-row" href="/kubestronaut/">
+            <span class="row-idx">002</span>
+            <span class="row-title">CNCF Kubestronaut</span>
+            <span class="row-desc">Full curriculum mapping across all six certifications (<code>KCNA</code>, <code>KCSA</code>, <code>CKA</code>, <code>CKAD</code>, <code>CKS</code>, <code>CKNE</code>), 400 quiz questions, readiness scorecards, and timed mocks.</span>
+            <span class="row-link">All 6 Exams &rarr;</span>
+          </a>
+          <a class="num-row" href="/lfcs/">
+            <span class="row-idx">003</span>
+            <span class="row-title">Linux Foundation LFCS</span>
+            <span class="row-desc">30 hardened Docker scenarios for everyday Linux plus 12 host-level Lima Linux VMs covering <code>systemd</code>, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, and AppArmor.</span>
+            <span class="row-link">42 Linux Labs &rarr;</span>
+          </a>
+          <div class="num-row">
+            <span class="row-idx">004</span>
+            <span class="row-title">SRE Interview Prep</span>
+            <span class="row-desc">Mixed timed incident drills (<code>sev mock interview</code>), run analytics (<code>sev history</code>), and recorded shell transcript post-mortems (<code>sev review</code>).</span>
+            <span class="row-link">sev mock</span>
+          </div>
         </div>
-        <div class="faq">
+      </div>
+    </section>
+
+    <section class="band-light section-pad">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><span>Curriculum Receipt</span></div>
+        <h2>Seven certifications. One CLI.</h2>
+        <p class="sub">Every hands-on competency has at least two scenarios covering both break-fix debugging and build-from-scratch tasks.</p>
+
+        <div class="receipt">
+          <div class="receipt-head">
+            <span>ITEMIZED EXAM COVERAGE</span>
+            <span>SEVZERO V1.1.0</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-code">01</span>
+            <span class="r-name">KCNA</span>
+            <span class="r-scope">Kubernetes &amp; Cloud Native Associate</span>
+            <span class="r-dots"></span>
+            <span class="r-val">200 QUESTIONS</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-code">02</span>
+            <span class="r-name">KCSA</span>
+            <span class="r-scope">Kubernetes &amp; Cloud Native Security Associate</span>
+            <span class="r-dots"></span>
+            <span class="r-val">200 QUESTIONS</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-code">03</span>
+            <span class="r-name">CKA</span>
+            <span class="r-scope">Cluster troubleshooting, RBAC, storage, kubeadm</span>
+            <span class="r-dots"></span>
+            <span class="r-val">KIND + LIMA VM</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-code">04</span>
+            <span class="r-name">CKAD</span>
+            <span class="r-scope">Workloads, probes, config, rollouts, jobs</span>
+            <span class="r-dots"></span>
+            <span class="r-val">KIND SANDBOX</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-code">05</span>
+            <span class="r-name">CKS</span>
+            <span class="r-scope">NetworkPolicy, Pod Security, AppArmor, CIS kube-bench</span>
+            <span class="r-dots"></span>
+            <span class="r-val">KIND + LIMA VM</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-code">06</span>
+            <span class="r-name">CKNE</span>
+            <span class="r-scope">Cilium L3/L4/L7 policies, Gateway API, CoreDNS</span>
+            <span class="r-dots"></span>
+            <span class="r-val">CILIUM + KIND</span>
+          </div>
+          <div class="receipt-row">
+            <span class="r-code">07</span>
+            <span class="r-name">LFCS</span>
+            <span class="r-scope">Docker OS drills + systemd, LVM, NFSv4, nftables</span>
+            <span class="r-dots"></span>
+            <span class="r-val">42 LINUX LABS</span>
+          </div>
+          <div class="receipt-total">
+            <span>TOTAL &middot; 168 SCENARIOS &middot; 30 TOPICS &middot; 400 QUESTIONS</span>
+            <strong>$0 / APACHE-2.0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band-dark section-pad">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><span>Before You Install</span></div>
+        <h2>Frequently asked questions.</h2>
+        <p class="sub">Everything you need to know about practicing Kubernetes, Kubestronaut, Chaos Engineering, and LFCS locally.</p>
+
+        <div class="faq-list">
           <details open>
-            <summary>How do I practice for all 6 CNCF Kubestronaut exams locally?</summary>
+            <summary><span class="faq-qnum">Q.001</span><span>How do I practice for all 6 CNCF Kubestronaut exams locally?</span><span class="faq-toggle">+</span></summary>
             <p>Install <code>sevzero</code> via Homebrew (<code>brew install runbook-cloud/tap/sev</code>), Go, or GHCR, run <code>sev init &amp;&amp; sev doctor</code>, and launch real local Kubernetes <code>kind</code> clusters or quiz drills with <code>sev next cka</code> (or <code>ckad</code>, <code>cks</code>, <code>ckne</code>, <code>kcna</code>, <code>kcsa</code>) and <code>sev mock</code>.</p>
           </details>
           <details>
-            <summary>What Chaos Engineering tools does sevzero use?</summary>
+            <summary><span class="faq-qnum">Q.002</span><span>What Chaos Engineering tools does sevzero use?</span><span class="faq-toggle">+</span></summary>
             <p><code>sevzero</code> injects real production faults using <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh (<code>DNSChaos</code>, <code>HTTPChaos</code>, <code>PodChaos</code>, <code>NetworkChaos</code>), and <code>chaoskube</code> so you troubleshoot authentic failures rather than simulated mockups.</p>
           </details>
           <details>
-            <summary>How does sevzero grade Kubernetes and Linux troubleshooting scenarios?</summary>
+            <summary><span class="faq-qnum">Q.003</span><span>How does sevzero grade Kubernetes and Linux troubleshooting scenarios?</span><span class="faq-toggle">+</span></summary>
             <p><code>sevzero</code> grades live runtime behavior inside each sandbox using declarative Go checks (<code>checks.yaml</code>) and verification scripts backed by permanent negative shortcut regression tests, never YAML string diffs or shell history.</p>
           </details>
           <details>
-            <summary>Does sevzero cover LFCS host-level Linux topics like systemd, LVM, and kubeadm?</summary>
+            <summary><span class="faq-qnum">Q.004</span><span>Does sevzero cover LFCS host-level Linux topics like systemd, LVM, and kubeadm?</span><span class="faq-toggle">+</span></summary>
             <p>Yes. Alongside hardened Docker containers, <code>sevzero</code> includes a Lima Linux VM runtime for host-level LFCS and CKA scenarios including <code>systemd</code> services and timers, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, AppArmor, <code>sshd</code>, and <code>kubeadm</code> upgrades.</p>
           </details>
           <details>
-            <summary>Is sevzero free and open source?</summary>
+            <summary><span class="faq-qnum">Q.005</span><span>Is sevzero free and open source?</span><span class="faq-toggle">+</span></summary>
             <p>Yes. <code>sevzero</code> is 100% free and Apache-2.0 open source, runs locally on your machine with no cloud bills or session timers, and ships signed releases with keyless Sigstore <code>cosign</code>, SLSA provenance, an OpenSSF Scorecard of 9.0/10, and the OpenSSF Best Practices Silver badge.</p>
           </details>
         </div>
-      </section>
-    </main>
 
-    <footer>
-      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0</div>
-      <div class="footer-links">
-        <a href="/kubestronaut/">Kubestronaut</a>
-        <a href="/chaos-engineering/">Chaos</a>
-        <a href="/lfcs/">LFCS</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scorecard.dev/viewer/?uri=github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Scorecard</a>
+        <div class="trust-bar">
+          <span><strong>Sigstore cosign</strong> keyless</span>
+          <span><strong>SLSA</strong> provenance</span>
+          <span><strong>OpenSSF Scorecard</strong> 9.0 / 10</span>
+          <span><strong>Best Practices</strong> Silver</span>
+          <span><strong>Non-root</strong> sandboxes</span>
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><span class="brand-dot"></span>Runbook Cloud</div>
+          <p class="footer-note">Open-source Linux, Kubernetes, and Chaos Engineering practice environments graded by behavior.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Tracks</h4>
+          <ul>
+            <li><a href="/kubestronaut/">Kubestronaut (6 exams)</a></li>
+            <li><a href="/chaos-engineering/">Chaos Engineering</a></li>
+            <li><a href="/lfcs/">LFCS Linux Labs</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Repository</h4>
+          <ul>
+            <li><a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">runbook-cloud/sevzero</a></li>
+            <li><a href="https://github.com/runbook-cloud/sevzero/releases" target="_blank" rel="noopener">Releases (v1.1.0)</a></li>
+            <li><a href="https://github.com/runbook-cloud/sevzero/blob/main/SECURITY.md" target="_blank" rel="noopener">Security Policy</a></li>
+            <li><a href="https://scorecard.dev/viewer/?uri=github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">OpenSSF Scorecard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Runbook Cloud &middot; Apache-2.0 License</span>
+        <span>runbooks.cloud</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
@@ -308,7 +386,7 @@
         { type: 'cmd', text: 'sev start k8s/workloads/guided-pod-debug' },
         { type: 'out', cls: 't-dim', text: 'Starting kind sandbox... ready (15m limit)' },
         { type: 'cmd', text: 'sev check' },
-        { type: 'out', cls: 't-fail', text: 'FAIL  phoenix-worker is in CrashLoopBackOff (WORKER_PORT=not-a-port)' },
+        { type: 'out', cls: 't-fail', text: 'FAIL  phoenix-worker CrashLoopBackOff (WORKER_PORT=not-a-port)' },
         { type: 'cmd', text: 'kubectl -n ledger set env deploy/phoenix-worker WORKER_PORT=8080' },
         { type: 'out', cls: 't-dim', text: 'deployment.apps/phoenix-worker env updated' },
         { type: 'cmd', text: 'sev check' },

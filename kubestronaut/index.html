@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:site_name" content="Runbook Cloud">
   <meta property="og:title" content="Kubestronaut Practice Labs (KCNA, KCSA, CKA, CKAD, CKS, CKNE)">
@@ -52,7 +52,7 @@
   <header>
     <div class="nav">
       <a class="brand" href="/">
-        <span class="brand-mark">&gt;_</span>
+        <span class="brand-dot"></span>
         <span>Runbook Cloud</span>
       </a>
       <nav class="nav-links">
@@ -64,69 +64,69 @@
     </div>
   </header>
 
-  <div class="wrap">
-    <main>
-      <section class="pad band">
-        <div class="kicker"><a href="/">runbooks.cloud</a> / kubestronaut</div>
+  <main>
+    <section class="band-light section-pad">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><a href="/">runbooks.cloud</a> / kubestronaut</div>
         <h1>Practice all 6 CNCF Kubestronaut exams locally.</h1>
         <p class="lead">
           <strong>sevzero</strong> maps <strong>126 local Kubernetes scenarios</strong> (<code>kind</code> + Lima VM) and <strong>400 quiz questions</strong> across every competency of <code>KCNA</code>, <code>KCSA</code>, <code>CKA</code>, <code>CKAD</code>, <code>CKS</code>, and <code>CKNE</code> &mdash; with zero cloud bills and zero session timers.
         </p>
-        <div class="actions" style="margin-bottom:0;">
-          <a class="btn-primary" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/exam-coverage.md" target="_blank" rel="noopener">Exam curriculum matrix &rarr;</a>
-          <a class="link-subtle" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Install sevzero</a>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a class="ticket-btn" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/exam-coverage.md" target="_blank" rel="noopener">
+            <span class="ticket-left"><span class="ticket-dot"></span>Matrix</span>
+            <span class="ticket-right">Exam Coverage</span>
+          </a>
+          <a class="ghost-btn" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Install sevzero &rarr;</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="band">
-        <div class="pad-sm" style="border-bottom: 1px solid var(--hairline);">
-          <h2>Six certifications, one CLI</h2>
-          <p class="sub">Every hands-on competency has at least two scenarios covering both break-fix debugging and build-from-scratch tasks.</p>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Exam</th>
-                <th>Focus</th>
-                <th>Practice Format</th>
-                <th>Command</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>KCNA</strong></td><td>Kubernetes &amp; Cloud Native Associate</td><td>200-question quiz bank + domain readiness</td><td><code>sev quiz kcna</code></td></tr>
-              <tr><td><strong>KCSA</strong></td><td>Kubernetes &amp; Cloud Native Security Associate</td><td>200-question security quiz bank</td><td><code>sev quiz kcsa</code></td></tr>
-              <tr><td><strong>CKA</strong></td><td>Certified Kubernetes Administrator</td><td>Troubleshooting, RBAC, storage, networking, <code>kubeadm</code></td><td><code>sev next cka</code></td></tr>
-              <tr><td><strong>CKAD</strong></td><td>Certified Kubernetes Application Developer</td><td>Workloads, probes, config, rollouts, jobs</td><td><code>sev next ckad</code></td></tr>
-              <tr><td><strong>CKS</strong></td><td>Certified Kubernetes Security Specialist</td><td>NetworkPolicies, Pod Security, AppArmor, CIS <code>kube-bench</code></td><td><code>sev next cks</code></td></tr>
-              <tr><td><strong>CKNE</strong></td><td>Certified Kubernetes Networking &amp; Cilium</td><td>Gateway API, Cilium L3/L4/L7 policies, CoreDNS, Ingress</td><td><code>sev next ckne</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+    <section class="band-dark section-pad">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><span>Six Certifications</span></div>
+        <h2>Two-direction exam coverage.</h2>
+        <p class="sub">Every hands-on competency has at least two scenarios covering both break-fix debugging and build-from-scratch tasks.</p>
 
-      <section class="pad band">
-        <h2>Local study loop</h2>
-        <p class="sub" style="margin-bottom:20px;">Track weak domains automatically, run timed exam mocks, and review shell transcripts after every run.</p>
+        <div class="num-list">
+          <div class="num-row"><span class="row-idx">001</span><span class="row-title">KCNA</span><span class="row-desc">200-question interactive quiz bank + per-domain readiness tracking.</span><span class="row-link"><code>sev quiz kcna</code></span></div>
+          <div class="num-row"><span class="row-idx">002</span><span class="row-title">KCSA</span><span class="row-desc">200-question Kubernetes &amp; cloud-native security quiz bank.</span><span class="row-link"><code>sev quiz kcsa</code></span></div>
+          <div class="num-row"><span class="row-idx">003</span><span class="row-title">CKA</span><span class="row-desc">Cluster troubleshooting, RBAC, storage, networking, and <code>kubeadm</code> upgrades.</span><span class="row-link"><code>sev next cka</code></span></div>
+          <div class="num-row"><span class="row-idx">004</span><span class="row-title">CKAD</span><span class="row-desc">Workloads, probes, config, multi-container pods, rollouts, and jobs.</span><span class="row-link"><code>sev next ckad</code></span></div>
+          <div class="num-row"><span class="row-idx">005</span><span class="row-title">CKS</span><span class="row-desc">NetworkPolicies, Pod Security, AppArmor, CIS <code>kube-bench</code>, secrets, and audit.</span><span class="row-link"><code>sev next cks</code></span></div>
+          <div class="num-row"><span class="row-idx">006</span><span class="row-title">CKNE</span><span class="row-desc">Gateway API, Cilium L3/L4/L7 policies, CoreDNS, Ingress, and Service routing.</span><span class="row-link"><code>sev next ckne</code></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light section-pad-sm">
+      <div class="container">
+        <div class="eyebrow"><span class="dot"></span><span>Local Study Loop</span></div>
+        <h2>Start in 60 seconds.</h2>
+        <p class="sub">Track weak domains automatically, run timed exam mocks, and review shell transcripts after every run.</p>
         <pre class="code-block"><span class="p">$ </span>brew install runbook-cloud/tap/sev
 <span class="p">$ </span>sev init &amp;&amp; sev doctor
 <span class="p">$ </span>sev exam cka          <span class="c"># per-domain practice readiness</span>
 <span class="p">$ </span>sev next cka          <span class="c"># jump to your weakest competency</span>
 <span class="p">$ </span>sev mock cks          <span class="c"># timed multi-scenario exam drill</span>
 <span class="p">$ </span>sev review            <span class="c"># post-mortem shell transcript review</span></pre>
-      </section>
-    </main>
-
-    <footer>
-      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0</div>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/chaos-engineering/">Chaos</a>
-        <a href="/lfcs/">LFCS</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 Runbook Cloud &middot; Apache-2.0</span>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/chaos-engineering/">Chaos</a>
+          <a href="/lfcs/">LFCS</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

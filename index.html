@@ -120,8 +120,15 @@
     </div>
   </header>
 
+  <nav class="minimap" aria-label="Section minimap">
+    <a href="#top" data-sec="top" class="active"><span class="mm-bar"></span><span>00</span></a>
+    <a href="#pillars" data-sec="pillars"><span class="mm-bar"></span><span>01</span></a>
+    <a href="#receipt" data-sec="receipt"><span class="mm-bar"></span><span>02</span></a>
+    <a href="#faq" data-sec="faq"><span class="mm-bar"></span><span>03</span></a>
+  </nav>
+
   <main>
-    <section class="band-light section-pad">
+    <section id="top" class="band-light section-pad">
       <div class="container">
         <div class="eyebrow">
           <span class="dot"></span>
@@ -178,32 +185,34 @@
       </div>
     </section>
 
-    <section class="band-dark section-pad">
+    <div class="ascii-seam light-to-dark" aria-hidden="true">· · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · · ░ ▒ ▓ · ·</div>
+
+    <section id="pillars" class="band-dark section-pad">
       <div class="container">
         <div class="eyebrow"><span class="dot"></span><span>Architecture &amp; Scope</span></div>
         <h2>Four core pillars.</h2>
         <p class="sub">No multiple-choice simulators or YAML string diffs. Every scenario runs locally with zero cloud bills and zero session timers.</p>
 
         <div class="num-list">
-          <a class="num-row" href="/chaos-engineering/">
+          <a class="num-row reveal" href="/chaos-engineering/">
             <span class="row-idx">001</span>
             <span class="row-title">Chaos Engineering</span>
             <span class="row-desc">Real fault injection via <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh, and <code>chaoskube</code> across <code>fix</code>, <code>task</code>, <code>ctf</code>, and <code>guided</code> drills.</span>
             <span class="row-link">Chaos Labs &rarr;</span>
           </a>
-          <a class="num-row" href="/kubestronaut/">
+          <a class="num-row reveal" href="/kubestronaut/">
             <span class="row-idx">002</span>
             <span class="row-title">CNCF Kubestronaut</span>
             <span class="row-desc">Full curriculum mapping across all six certifications (<code>KCNA</code>, <code>KCSA</code>, <code>CKA</code>, <code>CKAD</code>, <code>CKS</code>, <code>CKNE</code>), 400 quiz questions, readiness scorecards, and timed mocks.</span>
             <span class="row-link">All 6 Exams &rarr;</span>
           </a>
-          <a class="num-row" href="/lfcs/">
+          <a class="num-row reveal" href="/lfcs/">
             <span class="row-idx">003</span>
             <span class="row-title">Linux Foundation LFCS</span>
             <span class="row-desc">30 hardened Docker scenarios for everyday Linux plus 12 host-level Lima Linux VMs covering <code>systemd</code>, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, and AppArmor.</span>
             <span class="row-link">42 Linux Labs &rarr;</span>
           </a>
-          <div class="num-row">
+          <div class="num-row reveal">
             <span class="row-idx">004</span>
             <span class="row-title">SRE Interview Prep</span>
             <span class="row-desc">Mixed timed incident drills (<code>sev mock interview</code>), run analytics (<code>sev history</code>), and recorded shell transcript post-mortems (<code>sev review</code>).</span>
@@ -213,13 +222,30 @@
       </div>
     </section>
 
-    <section class="band-light section-pad">
+    <div class="ascii-seam dark-to-light" aria-hidden="true">· · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · · ▓ ▒ ░ · ·</div>
+
+    <section id="receipt" class="band-light section-pad">
       <div class="container">
         <div class="eyebrow"><span class="dot"></span><span>Curriculum Receipt</span></div>
         <h2>Seven certifications. One CLI.</h2>
         <p class="sub">Every hands-on competency has at least two scenarios covering both break-fix debugging and build-from-scratch tasks.</p>
 
-        <div class="receipt">
+        <div class="receipt-counters reveal">
+          <div class="rc-block">
+            <span class="rc-num" data-count="168">168</span>
+            <span class="rc-lbl">Hands-on Scenarios</span>
+          </div>
+          <div class="rc-block">
+            <span class="rc-num" data-count="400">400</span>
+            <span class="rc-lbl">Quiz Questions</span>
+          </div>
+          <div class="rc-block">
+            <span class="rc-num" data-count="30">30</span>
+            <span class="rc-lbl">Troubleshooting Topics</span>
+          </div>
+        </div>
+
+        <div class="receipt reveal">
           <div class="receipt-head">
             <span>ITEMIZED EXAM COVERAGE</span>
             <span>SEVZERO V1.1.0</span>
@@ -447,6 +473,62 @@
 
       replayBtn.addEventListener('click', runDemo);
       runDemo();
+
+      // Scroll reveal with gentle stagger
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reduced && 'IntersectionObserver' in window) {
+        var revObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            var delay = Array.prototype.indexOf.call(el.parentNode.children, el) * 55;
+            setTimeout(function () { el.classList.add('in'); }, Math.min(delay, 220));
+            revObs.unobserve(el);
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { revObs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // Animated receipt counters (168, 400, 30)
+      var counters = document.querySelectorAll('[data-count]');
+      if (!reduced && 'IntersectionObserver' in window) {
+        var countObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            var target = parseInt(el.getAttribute('data-count'), 10);
+            var start = performance.now();
+            var dur = 680;
+            function tick(now) {
+              var p = Math.min((now - start) / dur, 1);
+              var eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(eased * target);
+              if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+            countObs.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        counters.forEach(function (el) { countObs.observe(el); });
+      }
+
+      // Right-edge section minimap tracking
+      var mmLinks = document.querySelectorAll('.minimap a');
+      var sections = ['top', 'pillars', 'receipt', 'faq'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      if (mmLinks.length && sections.length && 'IntersectionObserver' in window) {
+        var secObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = entry.target.id;
+            mmLinks.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('data-sec') === id);
+            });
+          });
+        }, { rootMargin: '-35% 0px -50% 0px' });
+        sections.forEach(function (s) { secObs.observe(s); });
+      }
     })();
   </script>
 </body>

@@ -8,10 +8,13 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://runbooks.cloud/chaos-engineering/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <meta property="og:site_name" content="Runbook Cloud">
   <meta property="og:title" content="Kubernetes &amp; Linux Chaos Engineering Labs - Runbook Cloud">
-  <meta property="og:description" content="Hands-on fault injection drills using Chaos Mesh, chaoskube, stress-ng, toxiproxy, libfaketime, and libfiu — graded by live runtime behavior.">
+  <meta property="og:description" content="Hands-on fault injection drills using Chaos Mesh, chaoskube, stress-ng, toxiproxy, libfaketime, and libfiu - graded by live runtime behavior.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://runbooks.cloud/chaos-engineering/">
   <meta property="og:image" content="https://runbooks.cloud/og-image.png">
@@ -46,90 +49,92 @@
 </head>
 <body>
   <header>
-    <div class="container nav">
+    <div class="nav">
       <a class="brand" href="/">
         <span class="brand-mark">&gt;_</span>
         <span>Runbook Cloud</span>
       </a>
       <nav class="nav-links">
         <a href="/kubestronaut/">Kubestronaut</a>
-        <a href="/chaos-engineering/" aria-current="page">Chaos Engineering</a>
+        <a href="/chaos-engineering/" aria-current="page">Chaos</a>
         <a href="/lfcs/">LFCS</a>
         <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="page-hero">
-      <div class="breadcrumb"><a href="/">runbooks.cloud</a> / chaos-engineering</div>
-      <h1>Real Chaos Engineering faults on local Linux &amp; Kubernetes.</h1>
-      <p>
-        Instead of contrived YAML typos, <strong>sevzero</strong> runs production fault-injection tools inside isolated local sandboxes so you build real incident-response muscle for SRE interviews and on-call rotations.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/chaos-engineering.md" target="_blank" rel="noopener">Chaos Architecture Guide</a>
-        <a class="btn btn-secondary" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Explore on GitHub</a>
-      </div>
-    </div>
+  <div class="wrap">
+    <main>
+      <section class="pad band">
+        <div class="kicker"><a href="/">runbooks.cloud</a> / chaos-engineering</div>
+        <h1>Real Chaos Engineering faults on local Linux &amp; Kubernetes.</h1>
+        <p class="lead">
+          Instead of contrived YAML typos, <strong>sevzero</strong> runs production fault-injection tools inside isolated local sandboxes so you build real incident-response muscle for SRE interviews and on-call rotations.
+        </p>
+        <div class="actions" style="margin-bottom:0;">
+          <a class="btn-primary" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/chaos-engineering.md" target="_blank" rel="noopener">Chaos architecture guide &rarr;</a>
+          <a class="link-subtle" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Explore on GitHub</a>
+        </div>
+      </section>
 
-    <section>
-      <h2>Production chaos tools built into sevzero</h2>
-      <p class="section-lead">Every chaos scenario injects live, observable failure modes and grades your remediation by runtime behavior.</p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-kicker">Kubernetes</div>
-          <h3>Chaos Mesh</h3>
-          <p>Injects live <code>DNSChaos</code>, <code>HTTPChaos</code>, <code>PodChaos</code>, and <code>NetworkChaos</code> faults inside local <code>kind</code> clusters using pinned, reproducible manifests.</p>
+      <section class="band">
+        <div class="pad-sm" style="border-bottom: 1px solid var(--hairline);">
+          <h2>Six production fault-injection tools</h2>
+          <p class="sub">Every chaos scenario injects observable runtime failures and grades your fix strictly by live behavior.</p>
         </div>
-        <div class="card">
-          <div class="card-kicker">Kubernetes</div>
-          <h3>chaoskube</h3>
-          <p>Continuously terminates target pods on a schedule to test PDBs, replica resilience, graceful shutdown, and rolling availability.</p>
+        <div class="grid-3">
+          <div class="cell">
+            <div class="cell-num">Kubernetes</div>
+            <h3>Chaos Mesh</h3>
+            <p>Live <code>DNSChaos</code>, <code>HTTPChaos</code>, <code>PodChaos</code>, and <code>NetworkChaos</code> inside local <code>kind</code> clusters using pinned manifests.</p>
+          </div>
+          <div class="cell">
+            <div class="cell-num">Kubernetes</div>
+            <h3>chaoskube</h3>
+            <p>Continuously terminates target pods on a schedule to test PDBs, replica resilience, and rolling availability.</p>
+          </div>
+          <div class="cell">
+            <div class="cell-num">Network</div>
+            <h3>toxiproxy</h3>
+            <p>Real TCP latency, jitter, bandwidth throttling, resets, and upstream blackholes between services.</p>
+          </div>
+          <div class="cell">
+            <div class="cell-num">Compute</div>
+            <h3>stress-ng</h3>
+            <p>Authentic CPU contention, memory pressure, and OOM conditions inside cgroup-constrained sandboxes.</p>
+          </div>
+          <div class="cell">
+            <div class="cell-num">Time</div>
+            <h3>libfaketime</h3>
+            <p>Clock skew, TLS certificate validity failures, and token expiration incidents without touching your host clock.</p>
+          </div>
+          <div class="cell">
+            <div class="cell-num">Syscalls</div>
+            <h3>libfiu</h3>
+            <p>POSIX I/O and filesystem faults injected directly at the syscall layer for low-level Linux debugging.</p>
+          </div>
         </div>
-        <div class="card">
-          <div class="card-kicker">Network</div>
-          <h3>toxiproxy</h3>
-          <p>Simulates real TCP latency, jitter, bandwidth throttling, resets, and upstream blackholes between services.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">Compute</div>
-          <h3>stress-ng</h3>
-          <p>Drives authentic CPU contention, memory pressure, and OOM conditions inside cgroup-constrained containers.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">Time</div>
-          <h3>libfaketime</h3>
-          <p>Triggers clock skew, TLS certificate validity failures, and token expiration incidents without changing your host clock.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">Syscalls</div>
-          <h3>libfiu</h3>
-          <p>Injects POSIX I/O and filesystem faults directly at the syscall layer to practice low-level Linux debugging.</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section>
-      <h2>Run a Chaos Engineering drill locally</h2>
-      <pre class="code-block"><span class="prompt">$ </span>sev list --topic dns
-<span class="prompt">$ </span>sev start k8s/dns/chaos-dns-error
-<span class="prompt">$ </span>sev start k8s/networking/chaos-http-abort
-<span class="prompt">$ </span>sev mock interview    # timed mixed Linux + Kubernetes SRE incident drill</pre>
-    </section>
-  </main>
+      <section class="pad band">
+        <h2>Run a chaos drill locally</h2>
+        <pre class="code-block"><span class="p">$ </span>sev list --topic dns
+<span class="p">$ </span>sev start k8s/dns/chaos-dns-error
+<span class="p">$ </span>sev start k8s/networking/chaos-http-abort
+<span class="p">$ </span>sev mock interview    <span class="c"># timed mixed Linux + Kubernetes SRE drill</span></pre>
+      </section>
+    </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0 License</div>
+    <footer>
+      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0</div>
       <div class="footer-links">
         <a href="/">Home</a>
         <a href="/kubestronaut/">Kubestronaut</a>
         <a href="/lfcs/">LFCS</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">sevzero</a>
+        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>

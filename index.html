@@ -9,6 +9,10 @@
   <link rel="canonical" href="https://runbooks.cloud/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/markdown" title="LLM Context" href="https://runbooks.cloud/llms.txt">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
   <meta property="og:site_name" content="Runbook Cloud">
   <meta property="og:title" content="Runbook Cloud (sevzero) - Kubernetes, Kubestronaut &amp; Chaos Engineering Labs">
   <meta property="og:description" content="168 hands-on Linux &amp; Kubernetes troubleshooting scenarios with real Chaos Engineering tools. Built for all 6 CNCF Kubestronaut exams, LFCS, SRE interviews, and on-call work.">
@@ -98,442 +102,17 @@
     ]
   }
   </script>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --bg-elev: #111827;
-      --bg-card: #151d2e;
-      --border: #243047;
-      --text: #e6edf7;
-      --muted: #93a4be;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --warn: #f59e0b;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--sans);
-      background: radial-gradient(1200px 600px at 50% -10%, rgba(56, 189, 248, 0.12), transparent 60%), var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 15, 23, 0.85);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .brand:hover { text-decoration: none; }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #071018;
-      font-family: var(--mono);
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    .hero {
-      padding: 84px 0 56px;
-      text-align: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--accent-2);
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      margin-bottom: 22px;
-    }
-
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-2);
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 18px;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto 32px;
-    }
-
-    .cta-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 42px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #061019;
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover { background: #5ccbff; }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover { border-color: var(--accent); }
-
-    .terminal {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: left;
-      background: #080c14;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--bg-elev);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .terminal-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .terminal-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #2d3a54;
-    }
-
-    .terminal-tabs {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      padding: 3px 9px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--bg-card);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .terminal-body {
-      padding: 18px 20px;
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      line-height: 1.75;
-      overflow-x: auto;
-      position: relative;
-    }
-
-    .terminal-body .prompt { color: var(--accent-2); user-select: none; }
-    .terminal-body .comment { color: #64748b; }
-
-    .copy-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover { border-color: var(--accent); }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: 48px 0 24px;
-    }
-
-    .stat {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: var(--mono);
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .stat-label {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    section {
-      padding: 56px 0;
-      border-top: 1px solid rgba(36, 48, 71, 0.55);
-    }
-
-    h2 {
-      font-size: 1.65rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .section-lead {
-      color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 28px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .card-kicker {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .exam-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .badge {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      padding: 6px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text);
-    }
-
-    .badge strong { color: var(--accent-2); }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 20px;
-    }
-
-    .faq-item summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .faq-item summary::after {
-      content: "+";
-      font-family: var(--mono);
-      color: var(--accent);
-      font-size: 1.1rem;
-    }
-
-    .faq-item[open] summary::after {
-      content: "−";
-    }
-
-    .faq-item p {
-      margin-top: 10px;
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a { color: var(--muted); }
-    .footer-links a:hover { color: var(--text); }
-
-    @media (max-width: 780px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .trust-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 14px; font-size: 0.85rem; }
-      .hero { padding: 56px 0 36px; }
-    }
-  </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
+    <div class="nav">
       <a class="brand" href="/">
         <span class="brand-mark">&gt;_</span>
         <span>Runbook Cloud</span>
       </a>
       <nav class="nav-links">
         <a href="/kubestronaut/">Kubestronaut</a>
-        <a href="/chaos-engineering/">Chaos Engineering</a>
+        <a href="/chaos-engineering/">Chaos</a>
         <a href="/lfcs/">LFCS</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
@@ -541,201 +120,255 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero" style="border-top:none;">
-      <div class="pill">
-        <span class="pill-dot"></span>
-        <span>sevzero v1.1.0 &middot; Apache-2.0 &middot; Open Source</span>
-      </div>
-      <h1>Sharpen Linux &amp; Kubernetes skills with real Chaos Engineering.</h1>
-      <p>
-        <strong>sevzero</strong> spins up real broken Docker, Kubernetes (<code>kind</code>), and Linux VM sandboxes on your machine and grades your fix by behavior &mdash; built for Kubestronaut exams, LFCS, SRE interviews, and day-to-day on-call work.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Explore sevzero on GitHub</a>
-        <a class="btn btn-secondary" href="https://github.com/runbook-cloud/sevzero/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release Notes</a>
-      </div>
+  <div class="wrap">
+    <main>
+      <section class="pad band">
+        <div class="kicker">
+          <span class="dot"></span>
+          <span>sevzero <a href="https://github.com/runbook-cloud/sevzero/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0</a> &middot; Apache-2.0 &middot; Local-first CLI</span>
+        </div>
+        <h1>Break real clusters. Fix them by behavior.</h1>
+        <p class="lead">
+          <strong>sevzero</strong> spins up real broken Docker, Kubernetes (<code>kind</code>), and Lima Linux VM sandboxes on your machine using production Chaos Engineering tools &mdash; built for Kubestronaut exams, LFCS, SRE interviews, and on-call readiness.
+        </p>
 
-      <div class="terminal">
-        <div class="terminal-bar">
-          <div class="terminal-dots"><span></span><span></span><span></span></div>
-          <div class="terminal-tabs" role="tablist">
-            <button class="tab-btn active" data-tab="brew" type="button">Homebrew</button>
-            <button class="tab-btn" data-tab="go" type="button">Go</button>
-            <button class="tab-btn" data-tab="oci" type="button">OCI Image</button>
+        <div class="install-bar">
+          <div class="install-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="brew" type="button">brew</button>
+            <button class="tab-btn" data-tab="go" type="button">go</button>
+            <button class="tab-btn" data-tab="oci" type="button">oci</button>
+          </div>
+          <div class="install-cmd" id="installCmd"><span class="p">$</span><span>brew install runbook-cloud/tap/sev</span></div>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        </div>
+
+        <div class="actions">
+          <a class="btn-primary" href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          <a class="link-subtle" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md" target="_blank" rel="noopener">Browse 168 scenarios</a>
+          <a class="link-subtle" href="https://github.com/runbook-cloud/sevzero/blob/main/docs/exam-coverage.md" target="_blank" rel="noopener">Exam matrix</a>
+        </div>
+
+        <div class="term" aria-label="sevzero terminal session demo">
+          <div class="term-head">
+            <div class="term-title"><span class="live"></span><span>sevzero &mdash; k8s/workloads/guided-pod-debug</span></div>
+            <button class="term-replay" id="replayBtn" type="button">Replay</button>
+          </div>
+          <div class="term-body" id="termOut"></div>
+        </div>
+      </section>
+
+      <section class="band grid-4" aria-label="Key numbers">
+        <div>
+          <div class="metric-val">168</div>
+          <div class="metric-lbl">Hands-on scenarios across 30 topics</div>
+        </div>
+        <div>
+          <div class="metric-val">400</div>
+          <div class="metric-lbl">KCNA &amp; KCSA quiz questions</div>
+        </div>
+        <div>
+          <div class="metric-val">7</div>
+          <div class="metric-lbl">CNCF Kubestronaut + LFCS exams</div>
+        </div>
+        <div>
+          <div class="metric-val">9.0</div>
+          <div class="metric-lbl">OpenSSF Scorecard &middot; Silver badge</div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="pad-sm" style="border-bottom: 1px solid var(--hairline);">
+          <h2>Four core pillars</h2>
+          <p class="sub">No multiple-choice simulators or YAML string diffs. Every fault is real and graded by live runtime behavior.</p>
+        </div>
+        <div class="grid-2">
+          <a class="cell" href="/chaos-engineering/">
+            <div class="cell-num">01 / Chaos Engineering</div>
+            <h3>Real fault injection</h3>
+            <p>Troubleshoot live failures injected by <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh, and <code>chaoskube</code> across <code>fix</code>, <code>task</code>, <code>ctf</code>, and <code>guided</code> labs.</p>
+            <span class="cell-arrow">Explore Chaos Labs &rarr;</span>
+          </a>
+          <a class="cell" href="/kubestronaut/">
+            <div class="cell-num">02 / CNCF Kubestronaut</div>
+            <h3>All six Kubernetes exams</h3>
+            <p>Full curriculum mapping, readiness scorecards, quizzes, and timed mocks across <code>KCNA</code>, <code>KCSA</code>, <code>CKA</code>, <code>CKAD</code>, <code>CKS</code>, and <code>CKNE</code>.</p>
+            <span class="cell-arrow">Explore Kubestronaut &rarr;</span>
+          </a>
+          <a class="cell" href="/lfcs/">
+            <div class="cell-num">03 / Linux Foundation LFCS</div>
+            <h3>Docker &amp; Lima Linux VMs</h3>
+            <p>30 hardened Docker scenarios for everyday Linux plus 12 host-level Lima VM scenarios covering <code>systemd</code>, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, and AppArmor.</p>
+            <span class="cell-arrow">Explore LFCS Labs &rarr;</span>
+          </a>
+          <div class="cell">
+            <div class="cell-num">04 / SRE Interviews &amp; On-Call</div>
+            <h3>Timed drills &amp; post-mortems</h3>
+            <p>Run mixed timed drills with <code>sev mock interview</code>, inspect progress with <code>sev history</code>, and review shell transcripts with <code>sev review</code>.</p>
+            <span class="cell-arrow"><code>sev next cka</code></span>
           </div>
         </div>
-        <div class="terminal-body">
-          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
-          <pre id="installCode"><span class="prompt">$ </span>brew install runbook-cloud/tap/sev
-<span class="prompt">$ </span>sev init &amp;&amp; sev doctor
-<span class="prompt">$ </span>sev next cka</pre>
-        </div>
-      </div>
+      </section>
 
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-num">168</div>
-          <div class="stat-label">Hands-on scenarios across 30 topics</div>
+      <section class="band">
+        <div class="pad-sm">
+          <h2>Mapped certifications</h2>
+          <p class="sub">Two-direction coverage: at least two scenarios per hands-on competency (break-fix and build-from-scratch).</p>
         </div>
-        <div class="stat">
-          <div class="stat-num">400</div>
-          <div class="stat-label">KCNA &amp; KCSA quiz questions</div>
+        <div class="exam-row">
+          <div class="exam-item"><div class="exam-code">KCNA</div><div class="exam-meta">200 questions</div></div>
+          <div class="exam-item"><div class="exam-code">KCSA</div><div class="exam-meta">200 questions</div></div>
+          <div class="exam-item"><div class="exam-code">CKA</div><div class="exam-meta">Admin &amp; kubeadm</div></div>
+          <div class="exam-item"><div class="exam-code">CKAD</div><div class="exam-meta">App workloads</div></div>
+          <div class="exam-item"><div class="exam-code">CKS</div><div class="exam-meta">Security &amp; CIS</div></div>
+          <div class="exam-item"><div class="exam-code">CKNE</div><div class="exam-meta">Cilium &amp; Gateway</div></div>
+          <div class="exam-item"><div class="exam-code">LFCS</div><div class="exam-meta">42 Linux labs</div></div>
         </div>
-        <div class="stat">
-          <div class="stat-num">7</div>
-          <div class="stat-label">CNCF &amp; LF exams mapped</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Local &amp; behavior-graded</div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="pillars">
-      <h2>Four core pillars</h2>
-      <p class="section-lead">No multiple-choice simulators or YAML diffs. Every fault is real, every environment is isolated, and every check verifies actual runtime behavior.</p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-kicker">01 &middot; Chaos &amp; Troubleshooting</div>
-          <h3><a href="/chaos-engineering/">Real fault injection &rarr;</a></h3>
-          <p>Break and repair live systems using <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh, and <code>chaoskube</code> across <code>fix</code>, <code>task</code>, <code>ctf</code>, and <code>guided</code> scenarios.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">02 &middot; CNCF Kubestronaut</div>
-          <h3><a href="/kubestronaut/">All six Kubernetes certifications &rarr;</a></h3>
-          <p>Full curriculum mapping, interactive quizzes, readiness scorecards, and timed exam mocks across <code>KCNA</code>, <code>KCSA</code>, <code>CKA</code>, <code>CKAD</code>, <code>CKS</code>, and <code>CKNE</code>.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">03 &middot; Linux Foundation LFCS</div>
-          <h3><a href="/lfcs/">Container &amp; host-level Linux &rarr;</a></h3>
-          <p>Practice filesystem, networking, permissions, and processes in hardened Docker sandboxes, plus <code>systemd</code>, LVM, NFS, <code>journald</code>, <code>nftables</code>, and kernel topics in Lima Linux VMs.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">04 &middot; SRE &amp; Platform Interviews</div>
-          <h3>Timed drills &amp; post-mortems</h3>
-          <p>Run mixed timed drills with <code>sev mock interview</code>, track run analytics with <code>sev history</code>, and review recorded shell transcripts with <code>sev review</code>.</p>
-        </div>
-      </div>
-    </section>
+      <section class="band trust-strip" aria-label="Security and supply chain">
+        <span><strong>Sigstore cosign</strong> keyless signing</span>
+        <span><strong>SLSA</strong> build provenance</span>
+        <span><strong>OpenSSF Scorecard</strong> 9.0 / 10</span>
+        <span><strong>Best Practices</strong> Silver</span>
+        <span><strong>Non-root</strong> isolated sandboxes</span>
+      </section>
 
-    <section id="exams">
-      <h2>Mapped certifications</h2>
-      <p class="section-lead">Every hands-on competency has at least two scenarios covering both break-fix debugging and build-from-scratch tasks.</p>
-      <div class="exam-strip">
-        <span class="badge"><strong>KCNA</strong> &middot; 200 questions</span>
-        <span class="badge"><strong>KCSA</strong> &middot; 200 questions</span>
-        <span class="badge"><strong>CKA</strong> &middot; Administrator</span>
-        <span class="badge"><strong>CKAD</strong> &middot; Developer</span>
-        <span class="badge"><strong>CKS</strong> &middot; Security</span>
-        <span class="badge"><strong>CKNE</strong> &middot; Networking &amp; Cilium</span>
-        <span class="badge"><strong>LFCS</strong> &middot; Linux SysAdmin</span>
-      </div>
-    </section>
-
-    <section id="security">
-      <h2>Built with supply-chain rigor</h2>
-      <p class="section-lead">Open-source infrastructure tools should be verifiable from commit to binary.</p>
-      <div class="trust-grid">
-        <div class="card">
-          <div class="card-kicker">Signing &amp; Provenance</div>
-          <h3>Sigstore &amp; SLSA</h3>
-          <p>Every release tarball and multi-arch GHCR OCI image is signed with keyless Sigstore <code>cosign</code> and attested with SLSA build provenance.</p>
+      <section id="faq" class="band">
+        <div class="pad-sm" style="border-bottom: 1px solid var(--hairline);">
+          <h2>FAQ</h2>
+          <p class="sub">Common questions about running <code>sevzero</code> locally for Kubernetes, Kubestronaut, Chaos Engineering, and LFCS.</p>
         </div>
-        <div class="card">
-          <div class="card-kicker">Continuous Verification</div>
-          <h3>OpenSSF Scorecard &amp; CI</h3>
-          <p>SHA-pinned GitHub Actions, <code>zizmor</code>, <code>actionlint</code>, <code>CodeQL</code>, <code>govulncheck</code>, DCO sign-off, and an enforced &ge;80% Go test coverage gate.</p>
+        <div class="faq">
+          <details open>
+            <summary>How do I practice for all 6 CNCF Kubestronaut exams locally?</summary>
+            <p>Install <code>sevzero</code> via Homebrew (<code>brew install runbook-cloud/tap/sev</code>), Go, or GHCR, run <code>sev init &amp;&amp; sev doctor</code>, and launch real local Kubernetes <code>kind</code> clusters or quiz drills with <code>sev next cka</code> (or <code>ckad</code>, <code>cks</code>, <code>ckne</code>, <code>kcna</code>, <code>kcsa</code>) and <code>sev mock</code>.</p>
+          </details>
+          <details>
+            <summary>What Chaos Engineering tools does sevzero use?</summary>
+            <p><code>sevzero</code> injects real production faults using <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh (<code>DNSChaos</code>, <code>HTTPChaos</code>, <code>PodChaos</code>, <code>NetworkChaos</code>), and <code>chaoskube</code> so you troubleshoot authentic failures rather than simulated mockups.</p>
+          </details>
+          <details>
+            <summary>How does sevzero grade Kubernetes and Linux troubleshooting scenarios?</summary>
+            <p><code>sevzero</code> grades live runtime behavior inside each sandbox using declarative Go checks (<code>checks.yaml</code>) and verification scripts backed by permanent negative shortcut regression tests, never YAML string diffs or shell history.</p>
+          </details>
+          <details>
+            <summary>Does sevzero cover LFCS host-level Linux topics like systemd, LVM, and kubeadm?</summary>
+            <p>Yes. Alongside hardened Docker containers, <code>sevzero</code> includes a Lima Linux VM runtime for host-level LFCS and CKA scenarios including <code>systemd</code> services and timers, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, AppArmor, <code>sshd</code>, and <code>kubeadm</code> upgrades.</p>
+          </details>
+          <details>
+            <summary>Is sevzero free and open source?</summary>
+            <p>Yes. <code>sevzero</code> is 100% free and Apache-2.0 open source, runs locally on your machine with no cloud bills or session timers, and ships signed releases with keyless Sigstore <code>cosign</code>, SLSA provenance, an OpenSSF Scorecard of 9.0/10, and the OpenSSF Best Practices Silver badge.</p>
+          </details>
         </div>
-        <div class="card">
-          <div class="card-kicker">Sandbox Isolation</div>
-          <h3>Hardened by default</h3>
-          <p>Scenario containers run non-root with dropped capabilities and no outbound network; declarative Go graders enforce permanent negative shortcut regression tests.</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <section id="faq">
-      <h2>Frequently asked questions</h2>
-      <p class="section-lead">Common questions about Kubernetes troubleshooting, CNCF Kubestronaut prep, Chaos Engineering, and running <code>sevzero</code> locally.</p>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>How do I practice for all 6 CNCF Kubestronaut exams locally?</summary>
-          <p>Install <code>sevzero</code> via Homebrew (<code>brew install runbook-cloud/tap/sev</code>), Go, or GHCR, run <code>sev init &amp;&amp; sev doctor</code>, and launch real local Kubernetes <code>kind</code> clusters or quiz drills with <code>sev next cka</code> (or <code>ckad</code>, <code>cks</code>, <code>ckne</code>, <code>kcna</code>, <code>kcsa</code>) and <code>sev mock</code>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What Chaos Engineering tools does sevzero use?</summary>
-          <p><code>sevzero</code> injects real production faults using <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh (<code>DNSChaos</code>, <code>HTTPChaos</code>, <code>PodChaos</code>, <code>NetworkChaos</code>), and <code>chaoskube</code> so you troubleshoot authentic failures rather than simulated mockups.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How does sevzero grade Kubernetes and Linux troubleshooting scenarios?</summary>
-          <p><code>sevzero</code> grades live runtime behavior inside each sandbox using declarative Go checks (<code>checks.yaml</code>) and verification scripts backed by permanent negative shortcut regression tests, never YAML string diffs or shell history.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Does sevzero cover LFCS host-level Linux topics like systemd, LVM, and kubeadm?</summary>
-          <p>Yes. Alongside hardened Docker containers, <code>sevzero</code> includes a Lima Linux VM runtime for host-level LFCS and CKA scenarios including <code>systemd</code> services and timers, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, AppArmor, <code>sshd</code>, and <code>kubeadm</code> upgrades.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Is sevzero free and open source?</summary>
-          <p>Yes. <code>sevzero</code> is 100% free and Apache-2.0 open source, runs locally on your machine with no cloud bills or session timers, and ships signed releases with keyless Sigstore <code>cosign</code>, SLSA provenance, an OpenSSF Scorecard of 9.0/10, and the OpenSSF Best Practices Silver badge.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0 License</div>
+    <footer>
+      <div>&copy; 2026 Runbook Cloud &middot; Apache-2.0</div>
       <div class="footer-links">
         <a href="/kubestronaut/">Kubestronaut</a>
-        <a href="/chaos-engineering/">Chaos Engineering</a>
+        <a href="/chaos-engineering/">Chaos</a>
         <a href="/lfcs/">LFCS</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">sevzero</a>
-        <a href="https://scorecard.dev/viewer/?uri=github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">OpenSSF Scorecard</a>
+        <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://scorecard.dev/viewer/?uri=github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">Scorecard</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
     (function () {
-      var snippets = {
-        brew: {
-          html: '<span class="prompt">$ </span>brew install runbook-cloud/tap/sev\n<span class="prompt">$ </span>sev init &amp;&amp; sev doctor\n<span class="prompt">$ </span>sev next cka',
-          raw: 'brew install runbook-cloud/tap/sev\nsev init && sev doctor\nsev next cka'
-        },
-        go: {
-          html: '<span class="prompt">$ </span>go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0\n<span class="prompt">$ </span>sev init &amp;&amp; sev doctor\n<span class="prompt">$ </span>sev next cka',
-          raw: 'go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0\nsev init && sev doctor\nsev next cka'
-        },
-        oci: {
-          html: '<span class="prompt">$ </span>docker pull ghcr.io/runbook-cloud/sevzero:1.1.0\n<span class="prompt">$ </span>docker run --rm ghcr.io/runbook-cloud/sevzero:1.1.0 version',
-          raw: 'docker pull ghcr.io/runbook-cloud/sevzero:1.1.0\ndocker run --rm ghcr.io/runbook-cloud/sevzero:1.1.0 version'
-        }
+      var cmds = {
+        brew: 'brew install runbook-cloud/tap/sev',
+        go: 'go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0',
+        oci: 'docker pull ghcr.io/runbook-cloud/sevzero:1.1.0'
       };
-
-      var current = 'brew';
-      var codeEl = document.getElementById('installCode');
+      var cur = 'brew';
+      var cmdEl = document.getElementById('installCmd');
       var copyBtn = document.getElementById('copyBtn');
-      var tabs = document.querySelectorAll('.tab-btn');
 
-      tabs.forEach(function (btn) {
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          current = btn.getAttribute('data-tab');
-          tabs.forEach(function (t) { t.classList.remove('active'); });
+          cur = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (t) { t.classList.remove('active'); });
           btn.classList.add('active');
-          codeEl.innerHTML = snippets[current].html;
+          cmdEl.innerHTML = '<span class="p">$</span><span>' + cmds[cur] + '</span>';
         });
       });
 
       copyBtn.addEventListener('click', function () {
         if (!navigator.clipboard) return;
-        navigator.clipboard.writeText(snippets[current].raw).then(function () {
+        navigator.clipboard.writeText(cmds[cur]).then(function () {
           copyBtn.textContent = 'Copied';
-          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1400);
         });
       });
+
+      var lines = [
+        { type: 'cmd', text: 'sev start k8s/workloads/guided-pod-debug' },
+        { type: 'out', cls: 't-dim', text: 'Starting kind sandbox... ready (15m limit)' },
+        { type: 'cmd', text: 'sev check' },
+        { type: 'out', cls: 't-fail', text: 'FAIL  phoenix-worker is in CrashLoopBackOff (WORKER_PORT=not-a-port)' },
+        { type: 'cmd', text: 'kubectl -n ledger set env deploy/phoenix-worker WORKER_PORT=8080' },
+        { type: 'out', cls: 't-dim', text: 'deployment.apps/phoenix-worker env updated' },
+        { type: 'cmd', text: 'sev check' },
+        { type: 'out', cls: 't-pass', text: 'PASS  3/3 steps verified  phoenix-worker 1/1 Ready serving live traffic' }
+      ];
+
+      var termOut = document.getElementById('termOut');
+      var replayBtn = document.getElementById('replayBtn');
+      var timer = null;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function esc(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderStatic() {
+        termOut.innerHTML = lines.map(function (l) {
+          if (l.type === 'cmd') return '<span class="t-prompt">$ </span><span class="t-cmd">' + esc(l.text) + '</span>';
+          return '<span class="' + l.cls + '">' + esc(l.text) + '</span>';
+        }).join('\n');
+      }
+
+      function runDemo() {
+        if (timer) clearTimeout(timer);
+        if (reduced) { renderStatic(); return; }
+        termOut.innerHTML = '';
+        var idx = 0;
+        var built = [];
+
+        function nextLine() {
+          if (idx >= lines.length) {
+            termOut.innerHTML = built.join('\n') + '\n<span class="t-prompt">$ </span><span class="t-cursor"></span>';
+            return;
+          }
+          var item = lines[idx++];
+          if (item.type === 'out') {
+            built.push('<span class="' + item.cls + '">' + esc(item.text) + '</span>');
+            termOut.innerHTML = built.join('\n');
+            timer = setTimeout(nextLine, 520);
+            return;
+          }
+          var ch = 0;
+          function typeChar() {
+            ch++;
+            var partial = '<span class="t-prompt">$ </span><span class="t-cmd">' + esc(item.text.slice(0, ch)) + '</span><span class="t-cursor"></span>';
+            termOut.innerHTML = (built.length ? built.join('\n') + '\n' : '') + partial;
+            if (ch < item.text.length) {
+              timer = setTimeout(typeChar, 22);
+            } else {
+              built.push('<span class="t-prompt">$ </span><span class="t-cmd">' + esc(item.text) + '</span>');
+              timer = setTimeout(nextLine, 340);
+            }
+          }
+          typeChar();
+        }
+        nextLine();
+      }
+
+      replayBtn.addEventListener('click', runDemo);
+      runDemo();
     })();
   </script>
 </body>

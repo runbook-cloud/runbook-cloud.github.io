@@ -1,0 +1,27 @@
+# Runbook Cloud — sevzero
+
+> Open-source, local-first Linux, Kubernetes, and Chaos Engineering troubleshooting sandboxes graded by behavior. Built for CNCF Kubestronaut exams (KCNA, KCSA, CKA, CKAD, CKS, CKNE), Linux Foundation LFCS, SRE interviews, and day-to-day on-call work.
+
+## Key Facts
+- Project: `sevzero` (Apache-2.0, written in Go)
+- Latest release: `v1.1.0`
+- Repository: https://github.com/runbook-cloud/sevzero
+- Website: https://runbooks.cloud
+- Scenarios: 168 hands-on scenarios across 30 topics (42 Linux, 126 Kubernetes)
+- Quiz banks: 400 questions (200 KCNA, 200 KCSA)
+- Certifications mapped: KCNA, KCSA, CKA, CKAD, CKS, CKNE (full CNCF Kubestronaut track) and LFCS
+- Chaos tools used: `stress-ng`, `toxiproxy`, `libfaketime`, `libfiu`, Chaos Mesh, `chaoskube`
+- Runtimes: Hardened local Docker containers, `kind` Kubernetes clusters, and Lima Linux VMs (`systemd`, LVM, NFS, `journald`, `nftables`, `kubeadm`)
+
+## Install
+- Homebrew: `brew install runbook-cloud/tap/sev`
+- Go: `go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0`
+- OCI Container: `docker pull ghcr.io/runbook-cloud/sevzero:1.1.0`
+
+## Documentation & Links
+- [Full technical reference for LLMs](https://runbooks.cloud/llms-full.txt)
+- [README & Quick Start](https://github.com/runbook-cloud/sevzero/blob/main/README.md)
+- [Scenario Catalog (168 scenarios)](https://github.com/runbook-cloud/sevzero/blob/main/docs/scenarios.md)
+- [Kubestronaut & LFCS Exam Coverage](https://github.com/runbook-cloud/sevzero/blob/main/docs/exam-coverage.md)
+- [Chaos Engineering Guide](https://github.com/runbook-cloud/sevzero/blob/main/docs/chaos-engineering.md)
+- [Security & Supply Chain (OpenSSF Scorecard 9.0, Best Practices Silver)](https://github.com/runbook-cloud/sevzero/blob/main/SECURITY.md)

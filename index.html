@@ -3,12 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Runbook Cloud — Hands-on Linux, Kubernetes &amp; Chaos Engineering Labs</title>
-  <meta name="description" content="Sharpen Linux and Kubernetes troubleshooting skills with real Chaos Engineering sandboxes for Kubestronaut exams, LFCS, SRE interviews, and on-call work.">
-  <meta property="og:title" content="Runbook Cloud — sevzero">
-  <meta property="og:description" content="168 hands-on Linux & Kubernetes troubleshooting scenarios graded by behavior. Built for Kubestronaut, LFCS, SRE interviews, and day-to-day on-call.">
+  <title>Runbook Cloud (sevzero) — Kubernetes, Kubestronaut &amp; Chaos Engineering Labs</title>
+  <meta name="description" content="Open-source local Kubernetes, Linux, and Chaos Engineering labs graded by behavior. 168 hands-on scenarios &amp; 400 quiz questions for CNCF Kubestronaut (KCNA, KCSA, CKA, CKAD, CKS, CKNE), LFCS, and SRE interviews.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://runbooks.cloud/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" title="LLM Context" href="https://runbooks.cloud/llms.txt">
+  <meta property="og:site_name" content="Runbook Cloud">
+  <meta property="og:title" content="Runbook Cloud (sevzero) — Kubernetes, Kubestronaut &amp; Chaos Engineering Labs">
+  <meta property="og:description" content="168 hands-on Linux &amp; Kubernetes troubleshooting scenarios with real Chaos Engineering tools. Built for all 6 CNCF Kubestronaut exams, LFCS, SRE interviews, and on-call work.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://runbooks.cloud">
+  <meta property="og:url" content="https://runbooks.cloud/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Runbook Cloud (sevzero) — Kubernetes, Kubestronaut &amp; Chaos Engineering Labs">
+  <meta name="twitter:description" content="168 local Linux &amp; Kubernetes troubleshooting sandboxes with Chaos Mesh, stress-ng, toxiproxy, and behavior-based grading for Kubestronaut, LFCS, and SRE prep.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Runbook Cloud",
+        "url": "https://runbooks.cloud",
+        "sameAs": [
+          "https://github.com/runbook-cloud"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "sevzero",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux",
+        "softwareVersion": "1.1.0",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "url": "https://runbooks.cloud",
+        "downloadUrl": "https://github.com/runbook-cloud/sevzero/releases/tag/v1.1.0",
+        "codeRepository": "https://github.com/runbook-cloud/sevzero",
+        "description": "Open-source CLI for practicing Linux, Kubernetes, and Chaos Engineering troubleshooting in local Docker, kind, and Lima VM sandboxes for CNCF Kubestronaut (KCNA, KCSA, CKA, CKAD, CKS, CKNE), LFCS, and SRE interviews.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I practice for all 6 CNCF Kubestronaut exams locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install sevzero via Homebrew (brew install runbook-cloud/tap/sev), Go, or GHCR, run sev init && sev doctor, and launch real local Kubernetes kind clusters or quiz drills with sev next cka (or ckad, cks, ckne, kcna, kcsa) and sev mock."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Chaos Engineering tools does sevzero use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "sevzero injects real production faults using stress-ng, toxiproxy, libfaketime, libfiu, Chaos Mesh (DNSChaos, HTTPChaos, PodChaos, NetworkChaos), and chaoskube so you troubleshoot authentic failures rather than simulated mockups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does sevzero grade Kubernetes and Linux troubleshooting scenarios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "sevzero grades live runtime behavior inside each sandbox using declarative Go checks (checks.yaml) and verification scripts backed by permanent negative shortcut regression tests, never YAML string diffs or shell history."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does sevzero cover LFCS host-level Linux topics like systemd, LVM, and kubeadm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Alongside hardened Docker containers, sevzero includes a Lima Linux VM runtime for host-level LFCS and CKA scenarios including systemd services and timers, LVM, NFSv4, journald, nftables, AppArmor, sshd, and kubeadm upgrades."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is sevzero free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. sevzero is 100% free and Apache-2.0 open source, runs locally on your machine with no cloud bills or session timers, and ships signed releases with keyless Sigstore cosign, SLSA provenance, an OpenSSF Scorecard of 9.0/10, and the OpenSSF Best Practices Silver badge."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -363,6 +448,46 @@
       gap: 16px;
     }
 
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 0 48px;
@@ -406,6 +531,7 @@
         <a href="#pillars">Pillars</a>
         <a href="#exams">Exams</a>
         <a href="#security">Security</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -525,6 +651,33 @@
         </div>
       </div>
     </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <p class="section-lead">Common questions about Kubernetes troubleshooting, CNCF Kubestronaut prep, Chaos Engineering, and running <code>sevzero</code> locally.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I practice for all 6 CNCF Kubestronaut exams locally?</summary>
+          <p>Install <code>sevzero</code> via Homebrew (<code>brew install runbook-cloud/tap/sev</code>), Go, or GHCR, run <code>sev init &amp;&amp; sev doctor</code>, and launch real local Kubernetes <code>kind</code> clusters or quiz drills with <code>sev next cka</code> (or <code>ckad</code>, <code>cks</code>, <code>ckne</code>, <code>kcna</code>, <code>kcsa</code>) and <code>sev mock</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What Chaos Engineering tools does sevzero use?</summary>
+          <p><code>sevzero</code> injects real production faults using <code>stress-ng</code>, <code>toxiproxy</code>, <code>libfaketime</code>, <code>libfiu</code>, Chaos Mesh (<code>DNSChaos</code>, <code>HTTPChaos</code>, <code>PodChaos</code>, <code>NetworkChaos</code>), and <code>chaoskube</code> so you troubleshoot authentic failures rather than simulated mockups.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does sevzero grade Kubernetes and Linux troubleshooting scenarios?</summary>
+          <p><code>sevzero</code> grades live runtime behavior inside each sandbox using declarative Go checks (<code>checks.yaml</code>) and verification scripts backed by permanent negative shortcut regression tests, never YAML string diffs or shell history.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does sevzero cover LFCS host-level Linux topics like systemd, LVM, and kubeadm?</summary>
+          <p>Yes. Alongside hardened Docker containers, <code>sevzero</code> includes a Lima Linux VM runtime for host-level LFCS and CKA scenarios including <code>systemd</code> services and timers, LVM, NFSv4, <code>journald</code>, <code>nftables</code>, AppArmor, <code>sshd</code>, and <code>kubeadm</code> upgrades.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is sevzero free and open source?</summary>
+          <p>Yes. <code>sevzero</code> is 100% free and Apache-2.0 open source, runs locally on your machine with no cloud bills or session timers, and ships signed releases with keyless Sigstore <code>cosign</code>, SLSA provenance, an OpenSSF Scorecard of 9.0/10, and the OpenSSF Best Practices Silver badge.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -533,6 +686,7 @@
       <div class="footer-links">
         <a href="https://github.com/runbook-cloud" target="_blank" rel="noopener">GitHub Org</a>
         <a href="https://github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">sevzero</a>
+        <a href="/llms.txt">llms.txt</a>
         <a href="https://github.com/runbook-cloud/sevzero/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
         <a href="https://scorecard.dev/viewer/?uri=github.com/runbook-cloud/sevzero" target="_blank" rel="noopener">OpenSSF Scorecard</a>
       </div>

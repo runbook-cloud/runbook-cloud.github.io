@@ -1,0 +1,48 @@
+# Runbook Cloud — sevzero Technical Reference
+
+## Overview
+Runbook Cloud builds `sevzero`, an Apache-2.0 open-source CLI written in Go for practicing real-world Linux, Kubernetes, and Chaos Engineering troubleshooting locally. Every scenario injects a real fault into an isolated local sandbox (Docker container, `kind` Kubernetes cluster, or Lima Linux VM) and grades the user's solution strictly by runtime behavior rather than YAML string matching or shell history.
+
+- Website: https://runbooks.cloud
+- GitHub Organization: https://github.com/runbook-cloud
+- Main Repository: https://github.com/runbook-cloud/sevzero
+- Releases: https://github.com/runbook-cloud/sevzero/releases
+- Homebrew Tap: https://github.com/runbook-cloud/homebrew-tap
+- Container Registry: `ghcr.io/runbook-cloud/sevzero`
+
+## Four Core Pillars
+1. **Hands-on Linux & Kubernetes Troubleshooting with Chaos Engineering:** Real fault injection using `stress-ng`, `toxiproxy`, `libfaketime`, `libfiu`, Chaos Mesh (`DNSChaos`, `HTTPChaos`, `PodChaos`, `NetworkChaos`), and `chaoskube` across `fix`, `task`, `ctf`, and `guided` scenarios.
+2. **CNCF Kubestronaut Exam Prep:** Full curriculum coverage across all six CNCF certifications (`KCNA`, `KCSA`, `CKA`, `CKAD`, `CKS`, `CKNE`), with at least two scenarios per hands-on competency (break-fix and build-from-scratch), 400 interactive quiz questions (200 KCNA, 200 KCSA), readiness scorecards (`sev exam`), and timed mock exams (`sev mock`).
+3. **Linux Foundation LFCS Prep:** 42 Linux scenarios covering permissions, filesystems, networking, DNS, processes, storage, logging, scheduling, and users/sudoers across Docker containers and host-level Lima Linux VMs (`systemd`, timers, LVM, swap, `sysctl`, `nftables`, `sshd`, AppArmor, NFSv4, `journald`, `cron`/`at`).
+4. **SRE, DevOps, and Platform Engineering Interview Prep:** Mixed timed drills (`sev mock interview`), run history and analytics (`sev history`), and recorded shell transcript post-mortems (`sev review`).
+
+## Core CLI Commands
+- `sev init` — Clone scenarios and quiz banks into `~/.sevzero/repo`
+- `sev doctor` — Verify local Docker, `buildx`, `kind`, `kubectl`, `helm`, and `limactl`
+- `sev next <exam>` — Recommend the next best scenario or quiz domain for an exam (e.g., `sev next cka`)
+- `sev list` — Filter and browse all 168 scenarios by track, topic, exam, or difficulty
+- `sev start <id>` — Launch a broken scenario sandbox and drop into an interactive shell
+- `sev check` — Grade the live environment by behavior
+- `sev hint` — Progressive hints without spoiling the full solution
+- `sev mock <exam|interview>` — Run a timed multi-scenario exam or SRE interview drill
+- `sev quiz <kcna|kcsa>` — Run interactive multiple-choice practice
+- `sev review` — Inspect shell transcript post-mortem for a completed run
+- `sev stop --all` — Clean up all managed containers, `kind` clusters, and VMs
+
+## Installation
+- macOS / Linux (Homebrew): `brew install runbook-cloud/tap/sev`
+- Go toolchain: `go install github.com/runbook-cloud/sevzero/cmd/sev@v1.1.0`
+- Signed OCI image: `docker pull ghcr.io/runbook-cloud/sevzero:1.1.0`
+
+## Security & Supply-Chain Verification
+- Release tarballs and multi-arch OCI images signed with keyless Sigstore `cosign` and attested with SLSA build provenance.
+- OpenSSF Scorecard: 9.0 / 10 (15 checks at 10/10 including Branch-Protection, Code-Review, Pinned-Dependencies, Signed-Releases, Packaging, SAST, Fuzzing, Token-Permissions).
+- OpenSSF Best Practices: Silver badge (https://www.bestpractices.dev/projects/17684).
+- Scenario containers run hardened by default: non-root user, dropped Linux capabilities, no outbound network access.
+- Declarative Go graders (`checks.yaml`) include permanent `negative:` shortcut regression tests verified in CI.
+
+## Frequently Asked Questions
+- **How do I practice for all 6 CNCF Kubestronaut exams locally?** Install `sev` via Homebrew, Go, or GHCR, run `sev init && sev doctor`, and use `sev next cka` (or `ckad`, `cks`, `ckne`, `kcna`, `kcsa`) or `sev mock cka` to launch real local `kind` Kubernetes clusters and quiz drills with zero cloud bill.
+- **What Chaos Engineering tools does sevzero use?** `sevzero` uses real production chaos tools — `stress-ng`, `toxiproxy`, `libfaketime`, `libfiu`, Chaos Mesh (`DNSChaos`, `HTTPChaos`, `PodChaos`, `NetworkChaos`), and `chaoskube` — to inject authentic CPU/memory pressure, network latency/drops, DNS failures, clock skew, and pod kills.
+- **How is sevzero different from browser-based labs like KillerCoda or KodeKloud?** `sevzero` is 100% free, Apache-2.0 open source, runs locally on your own machine with no session timeouts or paywalls, uses real Chaos Engineering faults, and grades live runtime behavior with anti-shortcut negative tests.
+- **Does sevzero support host-level Linux topics like systemd, LVM, and kubeadm?** Yes. Alongside hardened Docker sandboxes, `sevzero` includes a Lima Linux VM runtime (`runtime: vm`) for host-level LFCS and CKA scenarios including `systemd`, LVM, NFS, `journald`, `nftables`, AppArmor, `sshd`, and `kubeadm` cluster upgrades.

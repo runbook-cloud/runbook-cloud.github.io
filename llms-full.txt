@@ -20,7 +20,7 @@ Runbook Cloud builds `sevzero`, an Apache-2.0 open-source CLI written in Go for 
 - `sev init` — Clone scenarios and quiz banks into `~/.sevzero/repo`
 - `sev doctor` — Verify local Docker, `buildx`, `kind`, `kubectl`, `helm`, and `limactl`
 - `sev next <exam>` — Recommend the next best scenario or quiz domain for an exam (e.g., `sev next cka`)
-- `sev list` — Filter and browse all 169 scenarios by track, topic, exam, or difficulty
+- `sev list` — Filter and browse all 173 scenarios by track, topic, exam, or difficulty
 - `sev start <id>` — Launch a broken scenario sandbox and drop into an interactive shell
 - `sev check` — Grade the live environment by behavior
 - `sev hint` — Progressive hints without spoiling the full solution
@@ -31,8 +31,8 @@ Runbook Cloud builds `sevzero`, an Apache-2.0 open-source CLI written in Go for 
 
 ## Installation
 - macOS / Linux (Homebrew): `brew install runbook-cloud/tap/sev`
-- Go toolchain: `go install github.com/runbook-cloud/sevzero/cmd/sev@v1.2.0`
-- Signed OCI image: `docker pull ghcr.io/runbook-cloud/sevzero:1.2.0`
+- Go toolchain: `go install github.com/runbook-cloud/sevzero/cmd/sev@v1.3.0`
+- Signed OCI image: `docker pull ghcr.io/runbook-cloud/sevzero:1.3.0`
 
 ## Security & Supply-Chain Verification
 - Release tarballs and multi-arch OCI images signed with keyless Sigstore `cosign` and attested with SLSA build provenance.
